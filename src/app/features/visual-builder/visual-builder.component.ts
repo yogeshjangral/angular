@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { VisualBuilderService } from '../../core/services/visual-builder.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { CanvasElementType } from '../../core/models/models';
@@ -31,7 +32,8 @@ import { CanvasElementType } from '../../core/models/models';
             (click)="copyGeneratedHtml()"
             class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-all flex items-center gap-1.5 shadow-md">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke-width="2"/>
+              <path stroke-width="2" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
             </svg>
             <span>Copy HTML</span>
           </button>
@@ -39,6 +41,10 @@ import { CanvasElementType } from '../../core/models/models';
           <button 
             (click)="copyGeneratedTs()"
             class="px-4 py-2 rounded-xl text-xs font-semibold text-purple-300 bg-purple-950/60 border border-purple-500/30 hover:bg-purple-900/60 transition-all flex items-center gap-1.5 shadow-md">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke-width="2"/>
+              <path stroke-width="2" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
             <span>Copy Angular TS</span>
           </button>
 
@@ -69,8 +75,8 @@ import { CanvasElementType } from '../../core/models/models';
                 (click)="builderService.addElement(item.type)"
                 class="w-full flex items-center justify-between p-3 rounded-xl bg-slate-950/60 hover:bg-indigo-950/40 border border-slate-800/80 hover:border-indigo-500/40 text-left transition-all group">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-indigo-400 text-xs">
-                    {{ item.icon }}
+                  <div class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-indigo-400">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" [innerHTML]="sanitize(item.svgPath)"></svg>
                   </div>
                   <div>
                     <div class="text-xs font-semibold text-slate-200 group-hover:text-white">{{ item.name }}</div>
@@ -313,18 +319,68 @@ import { CanvasElementType } from '../../core/models/models';
 export class VisualBuilderComponent {
   builderService = inject(VisualBuilderService);
   notificationService = inject(NotificationService);
+  private sanitizer = inject(DomSanitizer);
 
-  availableBlocks: { type: CanvasElementType; name: string; desc: string; icon: string }[] = [
-    { type: 'heading', name: 'Section Heading', desc: 'Title and subtitle group', icon: 'H' },
-    { type: 'button', name: 'Action Button', desc: 'Customizable button CTA', icon: 'B' },
-    { type: 'card', name: 'Metric Card', desc: 'KPI stat and value', icon: 'C' },
-    { type: 'input', name: 'Input Field', desc: 'Text box with placeholder', icon: 'I' },
-    { type: 'alert', name: 'Alert Banner', desc: 'Notification banner', icon: '!' },
-    { type: 'badge', name: 'Status Badge', desc: 'Indicator pill tag', icon: '●' },
-    { type: 'avatar', name: 'Avatar Chip', desc: 'User photo and name', icon: 'U' },
-    { type: 'navbar', name: 'Navigation Bar', desc: 'Top branding bar', icon: 'N' },
-    { type: 'table', name: 'Data Table', desc: 'Tabular content', icon: 'T' }
+  availableBlocks: { type: CanvasElementType; name: string; desc: string; svgPath: string }[] = [
+    {
+      type: 'heading',
+      name: 'Section Heading',
+      desc: 'Title and subtitle group',
+      svgPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>'
+    },
+    {
+      type: 'button',
+      name: 'Action Button',
+      desc: 'Customizable button CTA',
+      svgPath: '<rect x="3" y="6" width="18" height="12" rx="3" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h8"/>'
+    },
+    {
+      type: 'card',
+      name: 'Metric Card',
+      desc: 'KPI stat and value',
+      svgPath: '<rect x="3" y="4" width="18" height="16" rx="2" stroke-width="2"/><line x1="3" y1="10" x2="21" y2="10" stroke-width="2"/>'
+    },
+    {
+      type: 'input',
+      name: 'Input Field',
+      desc: 'Text box with placeholder',
+      svgPath: '<rect x="2" y="6" width="20" height="12" rx="2" stroke-width="2"/><line x1="7" y1="10" x2="7" y2="14" stroke-width="2"/>'
+    },
+    {
+      type: 'alert',
+      name: 'Alert Banner',
+      desc: 'Notification banner',
+      svgPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>'
+    },
+    {
+      type: 'badge',
+      name: 'Status Badge',
+      desc: 'Indicator pill tag',
+      svgPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7" stroke-width="2"/>'
+    },
+    {
+      type: 'avatar',
+      name: 'Avatar Chip',
+      desc: 'User photo and name',
+      svgPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>'
+    },
+    {
+      type: 'navbar',
+      name: 'Navigation Bar',
+      desc: 'Top branding bar',
+      svgPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>'
+    },
+    {
+      type: 'table',
+      name: 'Data Table',
+      desc: 'Tabular content',
+      svgPath: '<rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/><line x1="3" y1="9" x2="21" y2="9" stroke-width="2"/><line x1="3" y1="15" x2="21" y2="15" stroke-width="2"/><line x1="12" y1="3" x2="12" y2="21" stroke-width="2"/>'
+    }
   ];
+
+  sanitize(svg: string): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(svg);
+  }
 
   updateText(e: Event): void {
     const el = this.builderService.selectedElement();

@@ -126,7 +126,8 @@ import { NotificationService } from '../../core/services/notification.service';
               class="px-5 py-3 bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs rounded-2xl transition-all shadow-lg shadow-purple-600/30 flex items-center gap-1.5">
               <span>Send</span>
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                <line x1="22" y1="2" x2="11" y2="13" stroke-width="2" stroke-linecap="round"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
           </form>

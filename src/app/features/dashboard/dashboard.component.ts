@@ -73,13 +73,15 @@ import { NotificationService } from '../../core/services/notification.service';
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Icons Collection</span>
             <div class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                <circle cx="7" cy="7" r="4" stroke-width="2"/>
+                <rect x="13" y="3" width="8" height="8" rx="1.5" stroke-width="2"/>
+                <polygon points="7 14 12 22 2 22" stroke-width="2" stroke-linejoin="round"/>
               </svg>
             </div>
           </div>
           <div class="mt-4 flex items-baseline gap-2">
             <span class="text-3xl font-extrabold text-white">{{ iconService.icons().length }}</span>
-            <span class="text-xs font-semibold text-purple-400">SVG & Lucide</span>
+            <span class="text-xs font-semibold text-purple-400">Lucide & IcoMoon</span>
           </div>
           <p class="mt-1 text-[11px] text-slate-400">Downloadable & copyable SVG code</p>
         </a>
@@ -192,8 +194,8 @@ import { NotificationService } from '../../core/services/notification.service';
         <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+              <svg class="w-4 h-4 text-amber-400" fill="currentColor" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               <span>Favorite Components</span>
             </h3>

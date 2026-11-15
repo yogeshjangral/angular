@@ -52,11 +52,13 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
             class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-900 border border-transparent transition-all">
             <div class="flex items-center gap-3">
               <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                <circle cx="7" cy="7" r="4" stroke-width="2"/>
+                <rect x="13" y="3" width="8" height="8" rx="1.5" stroke-width="2"/>
+                <polygon points="7 14 12 22 2 22" stroke-width="2" stroke-linejoin="round"/>
               </svg>
               <span>Icons Studio</span>
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300">25+</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300">1700+</span>
           </a>
 
           <a 
