@@ -1,4 +1,4 @@
-<div class="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
+<div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-indigo-500 selection:text-white transition-colors duration-200">
   
   <!-- Global Top Header -->
   <app-header 
@@ -17,10 +17,10 @@
     <!-- Mobile Drawer Overlay -->
     @if (isMobileSidebarOpen()) {
       <div 
-        class="fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm lg:hidden animate-fade-in"
+        class="fixed inset-0 z-40 bg-slate-950/60 dark:bg-slate-950/80 backdrop-blur-sm lg:hidden animate-fade-in"
         (click)="closeMobileSidebar()">
         <div 
-          class="w-64 h-full bg-slate-950 border-r border-slate-800 animate-slide-right"
+          class="w-64 h-full bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 animate-slide-right"
           (click)="$event.stopPropagation()">
           <app-sidebar (navigateItem)="closeMobileSidebar()"></app-sidebar>
         </div>

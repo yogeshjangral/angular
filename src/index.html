@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="h-full">
+<html lang="en" class="h-full dark">
 <head>
   <meta charset="utf-8">
   <title>NgCraft Studio | Modern Angular & Tailwind UI Studio</title>
@@ -9,9 +9,34 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script>
+    (function() {
+      try {
+        var theme = JSON.parse(localStorage.getItem('ngcraft_theme') || '{}');
+        if (theme && theme.mode === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        }
+        if (theme && theme.primaryColor) {
+          document.documentElement.setAttribute('data-theme-color', theme.primaryColor);
+        }
+        if (theme && theme.radius) {
+          document.documentElement.setAttribute('data-theme-radius', theme.radius);
+        }
+        if (theme && theme.fontFamily) {
+          document.documentElement.style.fontFamily = '"' + theme.fontFamily + '", system-ui, sans-serif';
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 </head>
-<body class="h-full bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+<body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200">
   <app-root></app-root>
 </body>
 </html>

@@ -248,7 +248,7 @@ export class IconRegistryService {
       name: 'Shapes / Icons',
       category: 'Development',
       svgPath: '<circle cx="7" cy="7" r="4" stroke-width="2"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke-width="2"/><polygon points="7 14 12 22 2 22" stroke-width="2" stroke-linejoin="round"/>',
-      tags: ['icons', 'shapes', 'vector', 'studio', 'geometry', 'icomoon']
+      tags: ['icons', 'shapes', 'vector', 'studio', 'geometry', 'symbols']
     },
     {
       id: 'icon-zap',

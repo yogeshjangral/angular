@@ -1,4 +1,4 @@
-import { Injectable, signal, effect } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { ThemeConfig } from '../models/models';
 
 @Injectable({
@@ -7,7 +7,7 @@ import { ThemeConfig } from '../models/models';
 export class ThemeService {
   private readonly STORAGE_KEY = 'ngcraft_theme';
 
-  private defaultTheme: ThemeConfig = {
+  readonly defaultTheme: ThemeConfig = {
     mode: 'dark',
     primaryColor: 'indigo',
     radius: 'lg',
@@ -15,18 +15,24 @@ export class ThemeService {
     spacing: 'normal'
   };
 
+  // The permanent theme saved in LocalStorage
+  savedTheme = signal<ThemeConfig>(this.loadTheme());
+
+  // The currently applied theme (can be in preview state)
   theme = signal<ThemeConfig>(this.loadTheme());
 
   constructor() {
-    // Effect to apply changes to DOM whenever theme signal changes
-    effect(() => {
-      const current = this.theme();
-      this.saveTheme(current);
-      this.applyThemeToDOM(current);
-    });
+    const initial = this.loadTheme();
+    this.savedTheme.set(initial);
+    this.theme.set(initial);
+    this.applyThemeToDOM(initial);
   }
 
-  private loadTheme(): ThemeConfig {
+  getDefaultTheme(): ThemeConfig {
+    return { ...this.defaultTheme };
+  }
+
+  loadTheme(): ThemeConfig {
     try {
       const saved = localStorage.getItem(this.STORAGE_KEY);
       if (saved) {
@@ -35,50 +41,87 @@ export class ThemeService {
     } catch {
       // Fallback if localStorage unavailable
     }
-    return this.defaultTheme;
+    return { ...this.defaultTheme };
   }
 
-  private saveTheme(config: ThemeConfig): void {
+  // Persist permanently to LocalStorage and commit to active theme
+  saveTheme(config: ThemeConfig = this.theme()): void {
     try {
       localStorage.setItem(this.STORAGE_KEY, JSON.stringify(config));
     } catch {
       // Ignore storage errors
     }
+    this.savedTheme.set({ ...config });
+    this.theme.set({ ...config });
+    this.applyThemeToDOM(config);
   }
 
-  private applyThemeToDOM(config: ThemeConfig): void {
+  // Temporary preview in DOM without saving to LocalStorage
+  previewTheme(config: ThemeConfig): void {
+    this.theme.set({ ...config });
+    this.applyThemeToDOM(config);
+  }
+
+  // Revert preview back to saved LocalStorage theme
+  revertToSaved(): void {
+    const saved = this.savedTheme();
+    this.theme.set({ ...saved });
+    this.applyThemeToDOM(saved);
+  }
+
+  applyThemeToDOM(config: ThemeConfig): void {
     const root = document.documentElement;
     if (config.mode === 'dark') {
       root.classList.add('dark');
+      root.classList.remove('light');
     } else {
       root.classList.remove('dark');
+      root.classList.add('light');
+    }
+    root.setAttribute('data-theme-mode', config.mode);
+    root.setAttribute('data-theme-color', config.primaryColor);
+    root.setAttribute('data-theme-radius', config.radius);
+    root.style.colorScheme = config.mode;
+    if (config.fontFamily) {
+      root.style.fontFamily = `"${config.fontFamily}", system-ui, -apple-system, sans-serif`;
+      document.body.style.fontFamily = `"${config.fontFamily}", system-ui, -apple-system, sans-serif`;
     }
   }
 
+  // Quick toggle in Header
   toggleDarkMode(): void {
-    this.theme.update(t => ({
-      ...t,
-      mode: t.mode === 'dark' ? 'light' : 'dark'
-    }));
+    const current = this.savedTheme();
+    const newMode: 'dark' | 'light' = current.mode === 'dark' ? 'light' : 'dark';
+    const updated: ThemeConfig = { ...current, mode: newMode };
+    this.saveTheme(updated);
+  }
+
+  setMode(mode: 'dark' | 'light'): void {
+    const updated: ThemeConfig = { ...this.savedTheme(), mode };
+    this.saveTheme(updated);
   }
 
   setPrimaryColor(color: ThemeConfig['primaryColor']): void {
-    this.theme.update(t => ({ ...t, primaryColor: color }));
+    const updated: ThemeConfig = { ...this.savedTheme(), primaryColor: color };
+    this.saveTheme(updated);
   }
 
   setRadius(radius: ThemeConfig['radius']): void {
-    this.theme.update(t => ({ ...t, radius }));
+    const updated: ThemeConfig = { ...this.savedTheme(), radius };
+    this.saveTheme(updated);
   }
 
   setFontFamily(font: ThemeConfig['fontFamily']): void {
-    this.theme.update(t => ({ ...t, fontFamily: font }));
+    const updated: ThemeConfig = { ...this.savedTheme(), fontFamily: font };
+    this.saveTheme(updated);
   }
 
   setSpacing(spacing: ThemeConfig['spacing']): void {
-    this.theme.update(t => ({ ...t, spacing }));
+    const updated: ThemeConfig = { ...this.savedTheme(), spacing };
+    this.saveTheme(updated);
   }
 
   resetTheme(): void {
-    this.theme.set(this.defaultTheme);
+    this.saveTheme(this.defaultTheme);
   }
 }

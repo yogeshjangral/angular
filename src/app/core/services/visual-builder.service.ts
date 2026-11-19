@@ -64,94 +64,111 @@ export class VisualBuilderService {
     } catch {}
   }
 
-  addElement(type: CanvasElementType): void {
-    const newId = `el-${type}-${Date.now().toString(36)}`;
-    let newElement: CanvasElement;
-
+  createDefaultElement(type: CanvasElementType, customId?: string): CanvasElement {
+    const newId = customId || `el-${type}-${Date.now().toString(36)}`;
     switch (type) {
       case 'button':
-        newElement = {
+        return {
           id: newId,
           type: 'button',
           label: 'Primary Button',
           props: { text: 'New Button', variant: 'primary', rounded: 'xl', size: 'md' }
         };
-        break;
       case 'card':
-        newElement = {
+        return {
           id: newId,
           type: 'card',
           label: 'Metric Card',
           props: { text: 'Active Subscribers', subtext: '9,420 users', color: 'indigo' }
         };
-        break;
       case 'input':
-        newElement = {
+        return {
           id: newId,
           type: 'input',
           label: 'Input Field',
           props: { placeholder: 'Enter your email address...', rounded: 'xl' }
         };
-        break;
       case 'alert':
-        newElement = {
+        return {
           id: newId,
           type: 'alert',
           label: 'Alert Banner',
           props: { text: 'Heads up! New features deployed.', variant: 'indigo' }
         };
-        break;
       case 'badge':
-        newElement = {
+        return {
           id: newId,
           type: 'badge',
           label: 'Status Badge',
           props: { text: 'Live Production', status: 'emerald' }
         };
-        break;
       case 'avatar':
-        newElement = {
+        return {
           id: newId,
           type: 'avatar',
           label: 'User Avatar Chip',
           props: { text: 'Sarah Connor', subtext: 'Engineering Lead' }
         };
-        break;
       case 'heading':
-        newElement = {
+        return {
           id: newId,
           type: 'heading',
           label: 'Header Block',
           props: { text: 'Dynamic Section Title', subtext: 'Customize this descriptive subtitle text.', size: 'large' }
         };
-        break;
       case 'navbar':
-        newElement = {
+        return {
           id: newId,
           type: 'navbar',
           label: 'Navigation Bar',
           props: { text: 'BrandApp' }
         };
-        break;
       case 'table':
-        newElement = {
+        return {
           id: newId,
           type: 'table',
           label: 'Data Table',
           props: { text: 'Recent Transactions' }
         };
-        break;
       default:
-        newElement = {
+        return {
           id: newId,
           type: 'button',
           label: 'Component',
           props: { text: 'Element' }
         };
     }
+  }
 
-    this.elements.update(list => [...list, newElement]);
-    this.selectedElementId.set(newId);
+  addElement(type: CanvasElementType): void {
+    this.addElementAt(type);
+  }
+
+  addElementAt(type: CanvasElementType, index?: number): void {
+    const newElement = this.createDefaultElement(type);
+    this.elements.update(list => {
+      const copy = [...list];
+      if (index !== undefined && index >= 0 && index <= copy.length) {
+        copy.splice(index, 0, newElement);
+      } else {
+        copy.push(newElement);
+      }
+      return copy;
+    });
+    this.selectedElementId.set(newElement.id);
+    this.saveCanvas();
+  }
+
+  reorderElements(fromIndex: number, toIndex: number): void {
+    this.elements.update(list => {
+      if (fromIndex === toIndex || fromIndex < 0 || fromIndex >= list.length || toIndex < 0 || toIndex >= list.length) {
+        return list;
+      }
+      const copy = [...list];
+      const [moved] = copy.splice(fromIndex, 1);
+      copy.splice(toIndex, 0, moved);
+      return copy;
+    });
     this.saveCanvas();
   }
 

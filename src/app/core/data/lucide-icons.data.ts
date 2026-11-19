@@ -11559,5 +11559,880 @@ export const LUCIDE_ICONS: IconItem[] = [
     category: 'Actions',
     svgPath: '<circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /><line x1="8" x2="14" y1="11" y2="11" />',
     tags: ["zoom","out","zoom-out","actions","lucide"]
+  },
+  {
+    id: 'icon-framework-angular',
+    name: "Angular Framework",
+    category: 'Development',
+    svgPath: '<polygon points="12 2 2 6 4 17 12 22 20 17 22 6 12 2" /><polyline points="12 4.5 7.5 15 9.5 15 10.7 12 13.3 12 14.5 15 16.5 15 12 4.5" /><line x1="11.2" y1="10.5" x2="12.8" y2="10.5" />',
+    tags: ["angular","framework","frontend","google","typescript","development","spa"]
+  },
+  {
+    id: 'icon-framework-react',
+    name: "React Library",
+    category: 'Development',
+    svgPath: '<ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(30 12 12)" /><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(90 12 12)" /><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(150 12 12)" /><circle cx="12" cy="12" r="1.5" />',
+    tags: ["react","library","meta","frontend","components","jsx","development"]
+  },
+  {
+    id: 'icon-framework-vue',
+    name: "Vue Framework",
+    category: 'Development',
+    svgPath: '<polygon points="2 3 12 21 22 3 17 3 12 12 7 3 2 3" /><polygon points="7 3 12 12 17 3 13.5 3 12 6 10.5 3 7 3" />',
+    tags: ["vue","vuejs","framework","frontend","vite","javascript","development"]
+  },
+  {
+    id: 'icon-framework-svelte',
+    name: "Svelte Framework",
+    category: 'Development',
+    svgPath: '<path d="M18.8 6.5c-1.3-2-3.7-2.8-5.8-2-1.2.5-2.2 1.4-2.8 2.5l-3.4 5.8c-.8 1.4-.7 3.2.3 4.5 1.3 2 3.7 2.8 5.8 2 1.2-.5 2.2-1.4 2.8-2.5l3.4-5.8c.8-1.4.7-3.2-.3-4.5z" /><path d="M10.2 8.5c1.3-.8 3-.5 3.8.8l.9 1.5c.8 1.3.5 3-.8 3.8-1.3.8-3 .5-3.8-.8l-.9-1.5c-.8-1.3-.5-3 .8-3.8z" />',
+    tags: ["svelte","compiler","cybernetically","frontend","development"]
+  },
+  {
+    id: 'icon-framework-nextjs',
+    name: "Next.js App",
+    category: 'Development',
+    svgPath: '<circle cx="12" cy="12" r="10" /><path d="M9 16V8l8 9.5" /><path d="M15 8v4.5" />',
+    tags: ["nextjs","react","ssr","vercel","fullstack","development"]
+  },
+  {
+    id: 'icon-lang-typescript',
+    name: "TypeScript Code",
+    category: 'Development',
+    svgPath: '<rect x="3" y="3" width="18" height="18" rx="3" /><path d="M7 8h6M10 8v8" /><path d="M14 14.5c.5.9 1.4 1.5 2.5 1.5 1.4 0 2-.7 2-1.5 0-1-.7-1.4-2-1.8l-.8-.3c-1.5-.5-2.2-1.3-2.2-2.4 0-1.4 1.2-2.5 2.8-2.5 1.2 0 2.2.6 2.7 1.5" />',
+    tags: ["typescript","ts","typed","javascript","lang","code","development"]
+  },
+  {
+    id: 'icon-lang-javascript',
+    name: "JavaScript Script",
+    category: 'Development',
+    svgPath: '<rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 12v3a2 2 0 0 1-2 2H5" /><path d="M14 14.5c.5.9 1.4 1.5 2.5 1.5 1.4 0 2-.7 2-1.5 0-1-.7-1.4-2-1.8l-.8-.3c-1.5-.5-2.2-1.3-2.2-2.4 0-1.4 1.2-2.5 2.8-2.5 1.2 0 2.2.6 2.7 1.5" />',
+    tags: ["javascript","js","es6","script","web","code","development"]
+  },
+  {
+    id: 'icon-lang-python',
+    name: "Python Engine",
+    category: 'Development',
+    svgPath: '<path d="M12 2c-3 0-5 1.2-5 3.5V8h5v1H5.5C3.2 9 2 11 2 14c0 3 1.5 5 4.5 5H8v-2.5C8 14 9.5 13 12 13h3v-1H7V7c0-2 1.5-3 5-3h3V2h-3z" /><circle cx="9" cy="5" r=".75" fill="currentColor" /><path d="M12 22c3 0 5-1.2 5-3.5V16h-5v-1h6.5c2.3 0 3.5-2 3.5-5 0-3-1.5-5-4.5-5H16v2.5c0 2.5-1.5 3.5-4 3.5H9v1h8v5c0 2-1.5 3-5 3H9v2h3z" /><circle cx="15" cy="19" r=".75" fill="currentColor" />',
+    tags: ["python","ai","data","django","fastapi","backend","development"]
+  },
+  {
+    id: 'icon-lang-rust',
+    name: "Rust Systems",
+    category: 'Development',
+    svgPath: '<circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" stroke-dasharray="2 2" /><path d="M10 9h3a2 2 0 0 1 0 4h-3V9zm0 4l4 4" />',
+    tags: ["rust","cargo","systems","wasm","memory","development"]
+  },
+  {
+    id: 'icon-lang-golang',
+    name: "Go Programming",
+    category: 'Development',
+    svgPath: '<circle cx="6" cy="12" r="3.5" /><circle cx="15" cy="12" r="3.5" /><path d="M18.5 12h-3.5" /><path d="M21 9h-2M22 12h-1M20 15h-3" />',
+    tags: ["golang","go","google","concurrency","backend","development"]
+  },
+  {
+    id: 'icon-lang-html5',
+    name: "HTML5 Semantic",
+    category: 'Development',
+    svgPath: '<polygon points="3 2 5 19 12 22 19 19 21 2 3 2" /><path d="M7 6h10l-.5 4H8l.5 4h7l-.5 4-4 1.2-4-1.2L6.7 13" />',
+    tags: ["html","html5","markup","dom","web","semantic","development"]
+  },
+  {
+    id: 'icon-lang-css3',
+    name: "CSS3 Stylesheet",
+    category: 'Development',
+    svgPath: '<polygon points="3 2 5 19 12 22 19 19 21 2 3 2" /><path d="M17 6H7l.5 4h8.5l-.5 4H8l.3 2.5 3.7 1 3.7-1 .5-4.5" />',
+    tags: ["css","css3","styles","styling","responsive","development"]
+  },
+  {
+    id: 'icon-tool-tailwind',
+    name: "Tailwind CSS Wave",
+    category: 'Development',
+    svgPath: '<path d="M6 10c1.5-2.5 3.5-3.5 6-3 3 .6 4.5 3.4 6.5 3.5 2 .1 3.5-1.5 4.5-3-1.5 2.5-3.5 3.5-6 3-3-.6-4.5-3.4-6.5-3.5-2-.1-3.5 1.5-4.5 3z" /><path d="M2 16c1.5-2.5 3.5-3.5 6-3 3 .6 4.5 3.4 6.5 3.5 2 .1 3.5-1.5 4.5-3-1.5 2.5-3.5 3.5-6 3-3-.6-4.5-3.4-6.5-3.5-2-.1-3.5 1.5-4.5 3z" />',
+    tags: ["tailwind","tailwindcss","utility","css","styles","design","development"]
+  },
+  {
+    id: 'icon-tool-graphql',
+    name: "GraphQL API",
+    category: 'Development',
+    svgPath: '<circle cx="12" cy="3" r="1.5" /><circle cx="19.8" cy="7.5" r="1.5" /><circle cx="19.8" cy="16.5" r="1.5" /><circle cx="12" cy="21" r="1.5" /><circle cx="4.2" cy="16.5" r="1.5" /><circle cx="4.2" cy="7.5" r="1.5" /><polygon points="12 4.5 18.5 8.2 18.5 15.8 12 19.5 5.5 15.8 5.5 8.2" /><polygon points="12 4.5 18.5 15.8 5.5 15.8" /><polygon points="12 19.5 5.5 8.2 18.5 8.2" />',
+    tags: ["graphql","query","api","schema","endpoint","apollo","development"]
+  },
+  {
+    id: 'icon-dev-docker',
+    name: "Docker Engine",
+    category: 'Development',
+    svgPath: '<path d="M2 13h20c0 4.5-3.5 8-10 8S2 17.5 2 13z" /><rect x="6" y="9" width="2.5" height="2.5" /><rect x="9.5" y="9" width="2.5" height="2.5" /><rect x="13" y="9" width="2.5" height="2.5" /><rect x="6" y="5.5" width="2.5" height="2.5" /><rect x="9.5" y="5.5" width="2.5" height="2.5" /><rect x="13" y="5.5" width="2.5" height="2.5" /><path d="M19 12c.5-1 1.5-1.5 2.5-1.5" />',
+    tags: ["docker","container","devops","kubernetes","cloud","development"]
+  },
+  {
+    id: 'icon-dev-kubernetes',
+    name: "Kubernetes Cluster",
+    category: 'Development',
+    svgPath: '<circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="9" /><line x1="12" y1="3" x2="12" y2="9" /><line x1="12" y1="15" x2="12" y2="21" /><line x1="3.5" y1="7.5" x2="9" y2="10.5" /><line x1="15" y1="13.5" x2="20.5" y2="16.5" /><line x1="3.5" y1="16.5" x2="9" y2="13.5" /><line x1="15" y1="10.5" x2="20.5" y2="7.5" />',
+    tags: ["kubernetes","k8s","helm","cluster","orchestration","devops","development"]
+  },
+  {
+    id: 'icon-dev-rest-api',
+    name: "REST API Endpoint",
+    category: 'Development',
+    svgPath: '<rect x="3" y="4" width="18" height="6" rx="2" /><path d="M7 14h10" /><path d="m14 11 3 3-3 3" /><path d="m10 17-3-3 3-3" /><rect x="3" y="14" width="18" height="6" rx="2" />',
+    tags: ["rest","api","endpoint","json","http","backend","development"]
+  },
+  {
+    id: 'icon-dev-webhook',
+    name: "Webhook Event",
+    category: 'Development',
+    svgPath: '<path d="M18 12a6 6 0 0 1-6 6H7a4 4 0 0 1 0-8h1" /><circle cx="7" cy="14" r="2" /><circle cx="17" cy="6" r="3" /><path d="m15 8-3 4" /><circle cx="19" cy="16" r="2" /><path d="m17 14 1 1" />',
+    tags: ["webhook","event","trigger","callback","listener","development"]
+  },
+  {
+    id: 'icon-dev-websocket',
+    name: "WebSocket Live",
+    category: 'Development',
+    svgPath: '<circle cx="12" cy="12" r="2" /><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48 0a6 6 0 0 1 0-8.49" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" />',
+    tags: ["websocket","socket","realtime","streaming","duplex","live","development"]
+  },
+  {
+    id: 'icon-dev-jwt',
+    name: "JWT Security Token",
+    category: 'Development',
+    svgPath: '<rect x="3" y="6" width="18" height="12" rx="3" /><circle cx="7.5" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="16.5" cy="12" r="1.5" /><path d="M3 10h18" />',
+    tags: ["jwt","token","auth","bearer","security","claim","development"]
+  },
+  {
+    id: 'icon-dev-oauth',
+    name: "OAuth Key Provider",
+    category: 'Development',
+    svgPath: '<circle cx="9" cy="12" r="4" /><circle cx="15" cy="12" r="4" /><path d="M12 9v6" />',
+    tags: ["oauth","sso","login","identity","auth","keys","development"]
+  },
+  {
+    id: 'icon-dev-terminal-prompt',
+    name: "Terminal CLI Prompt",
+    category: 'Development',
+    svgPath: '<rect x="2" y="3" width="20" height="18" rx="3" /><polyline points="6 9 9 12 6 15" /><line x1="12" y1="15" x2="17" y2="15" /><line x1="2" y1="7" x2="22" y2="7" />',
+    tags: ["terminal","cli","prompt","command","bash","powershell","development"]
+  },
+  {
+    id: 'icon-dev-git-pull',
+    name: "Git Pull Branch",
+    category: 'Development',
+    svgPath: '<circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="9" r="3" /><line x1="6" y1="9" x2="6" y2="15" /><path d="M18 12a6 6 0 0 1-6 6H9" />',
+    tags: ["git","pull","merge","github","branch","pr","development"]
+  },
+  {
+    id: 'icon-dev-git-commit',
+    name: "Git Commit Point",
+    category: 'Development',
+    svgPath: '<line x1="3" y1="12" x2="8" y2="12" /><circle cx="12" cy="12" r="4" /><line x1="16" y1="12" x2="21" y2="12" />',
+    tags: ["git","commit","version","sha","history","vcs","development"]
+  },
+  {
+    id: 'icon-dev-ci-pipeline',
+    name: "CI/CD Pipeline Flow",
+    category: 'Development',
+    svgPath: '<circle cx="5" cy="12" r="3" /><circle cx="12" cy="12" r="3" /><circle cx="19" cy="12" r="3" /><line x1="8" y1="12" x2="9" y2="12" /><line x1="15" y1="12" x2="16" y2="12" /><path d="M5 9a7 7 0 0 1 14 0" /><path d="M19 15a7 7 0 0 1-14 0" />',
+    tags: ["ci","cd","pipeline","automation","deploy","workflow","development"]
+  },
+  {
+    id: 'icon-db-sql',
+    name: "SQL Database Cylinders",
+    category: 'Development',
+    svgPath: '<ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" /><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />',
+    tags: ["sql","database","rdbms","tables","queries","storage","development"]
+  },
+  {
+    id: 'icon-db-mongodb',
+    name: "MongoDB Document Storage",
+    category: 'Development',
+    svgPath: '<path d="M12 2C9 5 5 9 5 14a7 7 0 0 0 14 0c0-5-4-9-7-12z" /><path d="M12 2v20" />',
+    tags: ["mongodb","nosql","document","mongo","database","json","development"]
+  },
+  {
+    id: 'icon-db-postgres',
+    name: "PostgreSQL Database Engine",
+    category: 'Development',
+    svgPath: '<path d="M12 3a9 9 0 0 0-9 9c0 4.5 3 7.5 7 8.5v-4a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v4c4-1 7-4 7-8.5a9 9 0 0 0-9-9z" /><circle cx="9" cy="10" r="1" /><circle cx="15" cy="10" r="1" />',
+    tags: ["postgres","postgresql","sql","rdbms","database","backend","development"]
+  },
+  {
+    id: 'icon-db-redis',
+    name: "Redis Cache Cluster",
+    category: 'Development',
+    svgPath: '<polygon points="12 2 22 7 12 12 2 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" />',
+    tags: ["redis","cache","in-memory","kv","fast","database","development"]
+  },
+  {
+    id: 'icon-cloud-aws',
+    name: "AWS Cloud Platform",
+    category: 'Development',
+    svgPath: '<path d="M6 16.5a4.5 4.5 0 0 1 .5-8.9A6.5 6.5 0 0 1 18.5 10a4 4 0 0 1 .5 8" /><path d="M7 19c3 2 7 2 10 0" /><polyline points="15 18 17 19 16 21" />',
+    tags: ["aws","amazon","cloud","hosting","infrastructure","ec2","s3","development"]
+  },
+  {
+    id: 'icon-cloud-google',
+    name: "Google Cloud Platform Cluster",
+    category: 'Development',
+    svgPath: '<path d="M12 3 4 8v8l8 5 8-5V8l-8-5z" /><path d="M12 7.5 7.5 10.5v4.5l4.5 3 4.5-3v-4.5L12 7.5z" />',
+    tags: ["gcp","google","cloud","compute","kubernetes","hosting","development"]
+  },
+  {
+    id: 'icon-cloud-azure',
+    name: "Azure Cloud Service",
+    category: 'Development',
+    svgPath: '<polygon points="4 19 10 3 15 13 8 19 4 19" /><polygon points="12 19 14.5 13.5 20 19 12 19" />',
+    tags: ["azure","microsoft","cloud","enterprise","devops","development"]
+  },
+  {
+    id: 'icon-cloud-cloudflare',
+    name: "Cloudflare Shield Network",
+    category: 'Development',
+    svgPath: '<path d="M18 10h-1.26A6 6 0 0 0 6 12a4 4 0 0 0 .5 8h11.5a4 4 0 0 0 0-8v-2z" /><polygon points="13 11 11 15 14 15 12 19 16 14 13 14 13 11" fill="none" />',
+    tags: ["cloudflare","cdn","security","dns","proxy","edge","development"]
+  },
+  {
+    id: 'icon-cloud-serverless',
+    name: "Serverless Lambda Function",
+    category: 'Development',
+    svgPath: '<path d="M4 18l5-12h3l5 12" /><path d="M11 12l5 6h3" /><path d="M3 4h4" /><path d="M17 20h4" />',
+    tags: ["serverless","lambda","function","faas","cloud","compute","development"]
+  },
+  {
+    id: 'icon-cloud-cdn',
+    name: "CDN Edge Distribution",
+    category: 'Development',
+    svgPath: '<circle cx="12" cy="12" r="9" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 3a14 14 0 0 1 0 18" /><path d="M12 3a14 14 0 0 0 0 18" /><circle cx="12" cy="12" r="3" />',
+    tags: ["cdn","edge","network","caching","global","distribution","development"]
+  },
+  {
+    id: 'icon-cloud-load-balancer',
+    name: "Load Balancer Gateway",
+    category: 'Development',
+    svgPath: '<rect x="9" y="2" width="6" height="4" rx="1" /><line x1="12" y1="6" x2="12" y2="11" /><line x1="5" y1="11" x2="19" y2="11" /><line x1="5" y1="11" x2="5" y2="16" /><line x1="12" y1="11" x2="12" y2="16" /><line x1="19" y1="11" x2="19" y2="16" /><rect x="2" y="16" width="6" height="5" rx="1" /><rect x="9" y="16" width="6" height="5" rx="1" /><rect x="16" y="16" width="6" height="5" rx="1" />',
+    tags: ["balancer","proxy","traffic","gateway","server","routing","development"]
+  },
+  {
+    id: 'icon-ai-neural-net',
+    name: "Neural Network Deep Learning",
+    category: 'Development',
+    svgPath: '<circle cx="5" cy="6" r="2" /><circle cx="5" cy="18" r="2" /><circle cx="12" cy="4" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="20" r="2" /><circle cx="19" cy="8" r="2" /><circle cx="19" cy="16" r="2" /><line x1="7" y1="6" x2="10" y2="4" /><line x1="7" y1="6" x2="10" y2="12" /><line x1="7" y1="18" x2="10" y2="12" /><line x1="7" y1="18" x2="10" y2="20" /><line x1="14" y1="4" x2="17" y2="8" /><line x1="14" y1="12" x2="17" y2="8" /><line x1="14" y1="12" x2="17" y2="16" /><line x1="14" y1="20" x2="17" y2="16" />',
+    tags: ["ai","neural","network","ml","deep-learning","weights","intelligence"]
+  },
+  {
+    id: 'icon-ai-brain-circuit',
+    name: "Cybernetic Brain Circuit",
+    category: 'Development',
+    svgPath: '<path d="M9.5 2A4.5 4.5 0 0 0 5 6.5c0 1 .3 2 .8 2.8A4.5 4.5 0 0 0 3 13.5a4.5 4.5 0 0 0 2 3.8A4.5 4.5 0 0 0 9.5 22v-3" /><path d="M14.5 2A4.5 4.5 0 0 1 19 6.5c0 1-.3 2-.8 2.8A4.5 4.5 0 0 1 21 13.5a4.5 4.5 0 0 1-2 3.8 4.5 4.5 0 0 1-4.5 4.7v-3" /><line x1="12" y1="2" x2="12" y2="22" /><line x1="5" y1="10" x2="9" y2="10" /><line x1="15" y1="10" x2="19" y2="10" /><line x1="5" y1="14" x2="9" y2="14" /><line x1="15" y1="14" x2="19" y2="14" />',
+    tags: ["ai","brain","circuit","cybernetic","intelligence","synapse"]
+  },
+  {
+    id: 'icon-ai-sparkle-magic',
+    name: "Magic AI Generation",
+    category: 'Actions',
+    svgPath: '<path d="m12 2 2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z" /><path d="m19 16 1.2 2.8L23 20l-2.8 1.2L19 24l-1.2-2.8L15 20l2.8-1.2z" /><path d="m5 16 1.2 2.8L9 20l-2.8 1.2L5 24l-1.2-2.8L1 20l2.8-1.2z" />',
+    tags: ["ai","magic","sparkles","generate","creative","prompt","assistant"]
+  },
+  {
+    id: 'icon-ai-chat-agent',
+    name: "AI Agent Bot",
+    category: 'Communication',
+    svgPath: '<rect x="4" y="6" width="16" height="12" rx="4" /><circle cx="9" cy="12" r="1.5" /><circle cx="15" cy="12" r="1.5" /><line x1="12" y1="2" x2="12" y2="6" /><circle cx="12" cy="2" r="1" /><path d="M9 15h6" />',
+    tags: ["agent","bot","robot","assistant","chat","ai","llm","support"]
+  },
+  {
+    id: 'icon-ai-prompt-chip',
+    name: "Prompt Chip Processor",
+    category: 'Development',
+    svgPath: '<rect x="5" y="5" width="14" height="14" rx="2" /><polyline points="9 10 12 12 9 14" /><line x1="13" y1="14" x2="15" y2="14" /><line x1="9" y1="2" x2="9" y2="5" /><line x1="15" y1="2" x2="15" y2="5" /><line x1="9" y1="19" x2="9" y2="22" /><line x1="15" y1="19" x2="15" y2="22" /><line x1="2" y1="9" x2="5" y2="9" /><line x1="2" y1="15" x2="5" y2="15" /><line x1="19" y1="9" x2="22" y2="9" /><line x1="19" y1="15" x2="22" y2="15" />',
+    tags: ["prompt","chip","processor","ai","tokens","npu","development"]
+  },
+  {
+    id: 'icon-ai-vector-space',
+    name: "Vector Embeddings Space",
+    category: 'Development',
+    svgPath: '<line x1="4" y1="20" x2="20" y2="20" /><line x1="4" y1="20" x2="4" y2="4" /><line x1="4" y1="20" x2="14" y2="10" /><circle cx="8" cy="8" r="1.5" /><circle cx="15" cy="7" r="1.5" /><circle cx="17" cy="14" r="1.5" /><circle cx="11" cy="14" r="1.5" />',
+    tags: ["vector","embeddings","dimension","space","rag","cluster","development"]
+  },
+  {
+    id: 'icon-ai-model-tuning',
+    name: "Model Fine-Tuner",
+    category: 'Development',
+    svgPath: '<line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /><circle cx="8" cy="7" r="2" /><circle cx="16" cy="12" r="2" /><circle cx="11" cy="17" r="2" />',
+    tags: ["tuning","hyperparameters","parameters","sliders","training","ai","development"]
+  },
+  {
+    id: 'icon-ai-vision-lens',
+    name: "Computer Vision Lens",
+    category: 'Media',
+    svgPath: '<circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M4 8V4h4" /><path d="M20 8V4h-4" /><path d="M4 16v4h4" /><path d="M20 16v4h-4" />',
+    tags: ["vision","camera","detection","yolo","lens","bounding-box","media"]
+  },
+  {
+    id: 'icon-ai-voice-waveform',
+    name: "AI Voice Synthesis",
+    category: 'Media',
+    svgPath: '<line x1="3" y1="12" x2="3" y2="12.01" stroke-width="3" /><line x1="6" y1="9" x2="6" y2="15" stroke-width="2" /><line x1="9" y1="6" x2="9" y2="18" stroke-width="2" /><line x1="12" y1="4" x2="12" y2="20" stroke-width="2" /><line x1="15" y1="7" x2="15" y2="17" stroke-width="2" /><line x1="18" y1="10" x2="18" y2="14" stroke-width="2" /><line x1="21" y1="12" x2="21" y2="12.01" stroke-width="3" />',
+    tags: ["voice","sound","synthesis","tts","waveform","speech","audio","media"]
+  },
+  {
+    id: 'icon-ui-wireframe',
+    name: "Wireframe Layout Grid",
+    category: 'Navigation',
+    svgPath: '<rect x="3" y="3" width="18" height="18" rx="2" /><line x1="3" y1="8" x2="21" y2="8" /><line x1="9" y1="8" x2="9" y2="21" /><rect x="12" y="11" width="6" height="3" rx="1" /><rect x="12" y="16" width="6" height="3" rx="1" />',
+    tags: ["wireframe","layout","blueprint","mockup","design","ui","navigation"]
+  },
+  {
+    id: 'icon-ui-artboard',
+    name: "Artboard Frame Canvas",
+    category: 'Actions',
+    svgPath: '<rect x="6" y="6" width="12" height="12" rx="1" /><line x1="2" y1="6" x2="22" y2="6" /><line x1="2" y1="18" x2="22" y2="18" /><line x1="6" y1="2" x2="6" y2="22" /><line x1="18" y1="2" x2="18" y2="22" />',
+    tags: ["artboard","canvas","figma","frame","measure","design","actions"]
+  },
+  {
+    id: 'icon-ui-drag-dots',
+    name: "Drag Handle Grip Dots",
+    category: 'Actions',
+    svgPath: '<circle cx="9" cy="6" r="1.5" /><circle cx="15" cy="6" r="1.5" /><circle cx="9" cy="12" r="1.5" /><circle cx="15" cy="12" r="1.5" /><circle cx="9" cy="18" r="1.5" /><circle cx="15" cy="18" r="1.5" />',
+    tags: ["drag","grip","handle","reorder","dots","actions","ui"]
+  },
+  {
+    id: 'icon-ui-color-dropper',
+    name: "Pipette Color Dropper",
+    category: 'Actions',
+    svgPath: '<path d="m14 7 3-3a1.5 1.5 0 0 1 2 2l-3 3" /><path d="m9 12-5 5v3h3l5-5" /><line x1="16" y1="5" x2="19" y2="8" /><circle cx="19" cy="19" r="1.5" />',
+    tags: ["color","dropper","picker","pipette","eyedropper","design","actions"]
+  },
+  {
+    id: 'icon-ui-responsive-devices',
+    name: "Responsive Cross-Device Matrix",
+    category: 'Actions',
+    svgPath: '<rect x="2" y="4" width="14" height="10" rx="2" /><line x1="6" y1="14" x2="6" y2="17" /><line x1="4" y1="17" x2="8" y2="17" /><rect x="14" y="8" width="8" height="12" rx="2" /><circle cx="18" cy="17" r="1" />',
+    tags: ["responsive","mobile","desktop","tablet","devices","adaptive","actions"]
+  },
+  {
+    id: 'icon-ui-dynamic-island',
+    name: "Dynamic Island Notch",
+    category: 'Navigation',
+    svgPath: '<rect x="6" y="8" width="12" height="6" rx="3" /><circle cx="9" cy="11" r="1" /><circle cx="14.5" cy="11" r="1.2" />',
+    tags: ["island","notch","pill","status","mobile","apple","navigation"]
+  },
+  {
+    id: 'icon-ui-glassmorphism',
+    name: "Glassmorphism Frost Effect",
+    category: 'Actions',
+    svgPath: '<rect x="7" y="7" width="13" height="13" rx="3" fill="none" /><rect x="4" y="4" width="13" height="13" rx="3" stroke-dasharray="3 2" /><line x1="9" y1="12" x2="15" y2="12" /><line x1="9" y1="15" x2="13" y2="15" />',
+    tags: ["glassmorphism","blur","translucent","frosted","modern","actions"]
+  },
+  {
+    id: 'icon-ui-skeleton-loading',
+    name: "Skeleton Placeholder Shimmer",
+    category: 'Actions',
+    svgPath: '<rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="7" cy="8" r="2" /><line x1="12" y1="8" x2="17" y2="8" /><line x1="7" y1="13" x2="17" y2="13" /><line x1="7" y1="16" x2="14" y2="16" />',
+    tags: ["skeleton","shimmer","loading","placeholder","fallback","actions"]
+  },
+  {
+    id: 'icon-ui-split-screen',
+    name: "Split Screen Pane",
+    category: 'Navigation',
+    svgPath: '<rect x="3" y="4" width="18" height="16" rx="2" /><line x1="12" y1="4" x2="12" y2="20" /><line x1="7" y1="9" x2="8" y2="9" /><line x1="16" y1="9" x2="17" y2="9" />',
+    tags: ["split","screen","panes","multitask","columns","navigation"]
+  },
+  {
+    id: 'icon-ui-dark-mode-contrast',
+    name: "Dual Day Night Mode Switch",
+    category: 'Actions',
+    svgPath: '<circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" opacity="0.3" /><line x1="12" y1="3" x2="12" y2="21" />',
+    tags: ["contrast","mode","theme","dark","light","toggle","actions"]
+  },
+  {
+    id: 'icon-fintech-ethereum',
+    name: "Ethereum Token Crypto",
+    category: 'Commerce',
+    svgPath: '<polygon points="12 2 4 12 12 16 20 12 12 2" /><polygon points="12 17 4 13 12 22 20 13 12 17" /><line x1="12" y1="2" x2="12" y2="16" /><line x1="12" y1="17" x2="12" y2="22" />',
+    tags: ["ethereum","eth","crypto","blockchain","web3","token","commerce"]
+  },
+  {
+    id: 'icon-fintech-solana',
+    name: "Solana Speed Chain",
+    category: 'Commerce',
+    svgPath: '<path d="m4 6 3-3h13l-3 3H4z" /><path d="m7 13 3-3h10l-3 3H7z" /><path d="m4 20 3-3h13l-3 3H4z" />',
+    tags: ["solana","sol","crypto","speed","blockchain","web3","commerce"]
+  },
+  {
+    id: 'icon-fintech-crypto-wallet',
+    name: "Hardware Crypto Safe Wallet",
+    category: 'Commerce',
+    svgPath: '<rect x="4" y="6" width="16" height="12" rx="2" /><path d="M16 10h4v4h-4z" /><circle cx="18" cy="12" r="1" /><line x1="8" y1="10" x2="12" y2="10" /><line x1="8" y1="14" x2="11" y2="14" />',
+    tags: ["wallet","hardware","crypto","cold-storage","ledger","commerce"]
+  },
+  {
+    id: 'icon-fintech-credit-card-chip',
+    name: "EMV Credit Card Chip",
+    category: 'Commerce',
+    svgPath: '<rect x="2" y="5" width="20" height="14" rx="2" /><rect x="6" y="9" width="5" height="4" rx="1" /><line x1="2" y1="10" x2="6" y2="10" /><line x1="11" y1="10" x2="22" y2="10" /><line x1="6" y1="17" x2="14" y2="17" />',
+    tags: ["credit","card","chip","emv","payment","banking","commerce"]
+  },
+  {
+    id: 'icon-fintech-pos-terminal',
+    name: "POS Payment Terminal Swipe",
+    category: 'Commerce',
+    svgPath: '<rect x="5" y="3" width="14" height="18" rx="2" /><rect x="8" y="6" width="8" height="4" rx="1" /><circle cx="8.5" cy="13.5" r=".75" /><circle cx="12" cy="13.5" r=".75" /><circle cx="15.5" cy="13.5" r=".75" /><circle cx="8.5" cy="16.5" r=".75" /><circle cx="12" cy="16.5" r=".75" /><circle cx="15.5" cy="16.5" r=".75" /><line x1="5" y1="11" x2="19" y2="11" />',
+    tags: ["pos","terminal","checkout","nfc","swipe","payment","commerce"]
+  },
+  {
+    id: 'icon-fintech-cashback',
+    name: "Cashback Rebate Reward",
+    category: 'Commerce',
+    svgPath: '<rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /><path d="M12 2a10 10 0 0 0-7 3l-2-2v6h6l-2-2a7.5 7.5 0 0 1 11-1" />',
+    tags: ["cashback","rebate","reward","refund","percentage","commerce"]
+  },
+  {
+    id: 'icon-fintech-smart-contract',
+    name: "Smart Contract Document",
+    category: 'Commerce',
+    svgPath: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><circle cx="12" cy="14" r="2.5" /><path d="M10 14h4" />',
+    tags: ["contract","smart","ethereum","solidity","agreement","commerce"]
+  },
+  {
+    id: 'icon-fintech-vault-safe',
+    name: "Digital Security Vault",
+    category: 'Commerce',
+    svgPath: '<rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="2" /><line x1="12" y1="7" x2="12" y2="9" /><line x1="12" y1="15" x2="12" y2="17" /><line x1="7" y1="12" x2="9" y2="12" /><line x1="15" y1="12" x2="17" y2="12" />',
+    tags: ["vault","safe","lock","security","savings","deposit","commerce"]
+  },
+  {
+    id: 'icon-fintech-split-bill',
+    name: "Split Payment Bill",
+    category: 'Commerce',
+    svgPath: '<rect x="4" y="3" width="16" height="18" rx="2" /><line x1="4" y1="8" x2="20" y2="8" /><line x1="12" y1="8" x2="12" y2="18" /><path d="M7 13h2" /><path d="M15 13h2" />',
+    tags: ["split","bill","expense","share","payment","dining","commerce"]
+  },
+  {
+    id: 'icon-fintech-invoice-receipt',
+    name: "Invoice Receipt Billing",
+    category: 'Commerce',
+    svgPath: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z" /><line x1="8" y1="7" x2="16" y2="7" /><line x1="8" y1="11" x2="16" y2="11" /><line x1="8" y1="15" x2="12" y2="15" />',
+    tags: ["invoice","receipt","bill","accounting","tax","commerce"]
+  },
+  {
+    id: 'icon-social-discord',
+    name: "Discord Game Community",
+    category: 'Communication',
+    svgPath: '<path d="M18.5 5.5A16 16 0 0 0 14.5 4c-.2.4-.4.9-.6 1.4A15 15 0 0 0 10.1 5.4C9.9 4.9 9.7 4.4 9.5 4a16 16 0 0 0-4 1.5C3 9.5 2.5 15 3 20a16 16 0 0 0 5 2.5c.4-.6.8-1.2 1.1-1.8a10 10 0 0 1-1.8-.9c.1-.1.3-.2.4-.3a11 11 0 0 0 8.6 0c.1.1.3.2.4.3-.6.4-1.2.7-1.8.9.3.6.7 1.2 1.1 1.8a16 16 0 0 0 5-2.5c.5-5.5 0-11-2.5-14.5z" /><circle cx="8.5" cy="13.5" r="1.5" /><circle cx="15.5" cy="13.5" r="1.5" />',
+    tags: ["discord","chat","gaming","voice","community","servers","communication"]
+  },
+  {
+    id: 'icon-social-telegram',
+    name: "Telegram Messenger Express",
+    category: 'Communication',
+    svgPath: '<circle cx="12" cy="12" r="10" /><path d="m17 7-11 4.5 4 1.5 6-4-4.5 5.5 5.5 2.5z" />',
+    tags: ["telegram","chat","messenger","channel","express","communication"]
+  },
+  {
+    id: 'icon-social-whatsapp',
+    name: "WhatsApp Call Direct",
+    category: 'Communication',
+    svgPath: '<path d="M21 11.5a8.5 8.5 0 0 1-13 7.3L3 21l2.3-5A8.5 8.5 0 1 1 21 11.5z" /><path d="M9 8.5c0 .5.3 1 .8 1.5l1.4 1.4c.5.5 1 .8 1.5.8.5 0 1-.3 1.5-.8l.8-.8" />',
+    tags: ["whatsapp","call","chat","messaging","phone","communication"]
+  },
+  {
+    id: 'icon-social-threads',
+    name: "Threads Conversation Loop",
+    category: 'Communication',
+    svgPath: '<path d="M12 4c4.4 0 8 3.6 8 8 0 4-3 7.2-7 7.8-3 .5-5.8-.8-7-3.2A7.8 7.8 0 0 1 12 8c2.8 0 5 1.8 5 4.5 0 2-1.3 3.5-3 3.5-1.1 0-2-.8-2-2s.9-2 2-2h3" />',
+    tags: ["threads","meta","social","microblog","feed","posts","communication"]
+  },
+  {
+    id: 'icon-social-bluesky',
+    name: "Bluesky Butterfly Flight",
+    category: 'Communication',
+    svgPath: '<path d="M12 11c-2-4-5-7-8-7-2 0-3 1.5-3 3.5 0 3 2.5 7.5 7 8.5-3.5 1-6 3-6 5 0 1.5 1 2 2 2 3.5 0 6.5-5 8-8 1.5 3 4.5 8 8 8 1 0 2-.5 2-2 0-2-2.5-4-6-5 4.5-1 7-5.5 7-8.5 0-2-1-3.5-3-3.5-3 0-6 3-8 7z" />',
+    tags: ["bluesky","atproto","butterfly","decentralized","social","communication"]
+  },
+  {
+    id: 'icon-comm-live-stream',
+    name: "Live Stream Broadcast Wave",
+    category: 'Communication',
+    svgPath: '<path d="M4.93 4.93a10 10 0 0 0 0 14.14" /><path d="M7.76 7.76a6 6 0 0 0 0 8.48" /><circle cx="12" cy="12" r="2" /><path d="M16.24 7.76a6 6 0 0 1 0 8.48" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" />',
+    tags: ["stream","broadcast","live","radio","transmission","antenna","communication"]
+  },
+  {
+    id: 'icon-comm-support-ticket',
+    name: "Support Desk Ticket Help",
+    category: 'Communication',
+    svgPath: '<path d="M2 9a3 3 0 0 1 0 6v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a3 3 0 0 1 0-6V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z" /><line x1="9" y1="12" x2="15" y2="12" /><circle cx="12" cy="12" r="1" />',
+    tags: ["support","ticket","help","desk","service","inquiry","communication"]
+  },
+  {
+    id: 'icon-comm-inbox-zero',
+    name: "Inbox Zero Cleared",
+    category: 'Communication',
+    svgPath: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /><polyline points="9 8 11.5 10.5 15.5 6.5" />',
+    tags: ["inbox","zero","email","cleared","done","mail","communication"]
+  },
+  {
+    id: 'icon-comm-podcast-mic',
+    name: "Studio Podcast Capsule Mic",
+    category: 'Media',
+    svgPath: '<rect x="8" y="2" width="8" height="12" rx="4" /><path d="M5 10v2a7 7 0 0 0 14 0v-2" /><line x1="12" y1="19" x2="12" y2="22" /><line x1="8" y1="22" x2="16" y2="22" />',
+    tags: ["podcast","microphone","broadcast","recording","audio","vocal","media"]
+  },
+  {
+    id: 'icon-nav-infinite-scroll',
+    name: "Infinite Scroll Track",
+    category: 'Navigation',
+    svgPath: '<path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.267-8-12.356-8-5.096 0-5.096 8 0 8 5.09 0 7.26-8 12.356-8Z" /><path d="m15 15 3 3 3-3" /><path d="m9 9-3-3-3 3" />',
+    tags: ["infinite","scroll","pagination","feed","loop","navigation"]
+  },
+  {
+    id: 'icon-nav-breadcrumb',
+    name: "Breadcrumb Hierarchy Trail",
+    category: 'Navigation',
+    svgPath: '<circle cx="4" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="20" cy="12" r="2" /><line x1="6" y1="12" x2="10" y2="12" /><line x1="14" y1="12" x2="18" y2="12" />',
+    tags: ["breadcrumb","path","hierarchy","trail","steps","navigation"]
+  },
+  {
+    id: 'icon-nav-pip-window',
+    name: "Picture In Picture Floating Mini",
+    category: 'Media',
+    svgPath: '<rect x="3" y="4" width="18" height="16" rx="2" /><rect x="12" y="11" width="7" height="6" rx="1" fill="none" /><line x1="7" y1="8" x2="7" y2="8.01" stroke-width="2" />',
+    tags: ["pip","floating","video","player","mini","media"]
+  },
+  {
+    id: 'icon-media-4k-uhd',
+    name: "4K Ultra High Definition",
+    category: 'Media',
+    svgPath: '<rect x="2" y="4" width="20" height="16" rx="2" /><path d="M7 9v4h3m0-4v6" /><path d="M14 9v6m3-6-3 3 3 3" />',
+    tags: ["4k","uhd","resolution","ultra-hd","video","display","media"]
+  },
+  {
+    id: 'icon-media-spatial-audio',
+    name: "Spatial 360 Audio Surround",
+    category: 'Media',
+    svgPath: '<circle cx="12" cy="12" r="3" /><path d="M12 2a10 10 0 1 0 10 10" /><path d="M12 6a6 6 0 1 0 6 6" /><polyline points="12 2 12 5 9 5" />',
+    tags: ["spatial","surround","audio","sound","360","dolby","media"]
+  },
+  {
+    id: 'icon-media-speed-2x',
+    name: "Playback Speed Accelerator",
+    category: 'Media',
+    svgPath: '<polygon points="4 6 12 12 4 18 4 6" /><polygon points="12 6 20 12 12 18 12 6" /><path d="M6 3h2" />',
+    tags: ["speed","playback","fast-forward","rate","media"]
+  },
+  {
+    id: 'icon-hw-drone',
+    name: "Drone Aerial Quadcopter",
+    category: 'Actions',
+    svgPath: '<rect x="10" y="10" width="4" height="4" rx="1" /><line x1="10" y1="10" x2="5" y2="5" /><line x1="14" y1="10" x2="19" y2="5" /><line x1="10" y1="14" x2="5" y2="19" /><line x1="14" y1="14" x2="19" y2="19" /><circle cx="5" cy="5" r="3" /><circle cx="19" cy="5" r="3" /><circle cx="5" cy="19" r="3" /><circle cx="19" cy="19" r="3" />',
+    tags: ["drone","aerial","quadcopter","camera","flight","actions"]
+  },
+  {
+    id: 'icon-hw-vr-headset',
+    name: "VR Spatial Headset",
+    category: 'Media',
+    svgPath: '<rect x="3" y="7" width="18" height="10" rx="3" /><circle cx="8.5" cy="12" r="2.5" /><circle cx="15.5" cy="12" r="2.5" /><path d="M3 10h18" /><path d="M10 17a2 2 0 0 0 4 0" />',
+    tags: ["vr","headset","virtual-reality","metaverse","spatial","media"]
+  },
+  {
+    id: 'icon-db-sqlite',
+    name: "SQLite File Database",
+    category: 'Development',
+    svgPath: '<ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v8c0 1.66 3.58 3 8 3s8-1.34 8-3V6" /><path d="M12 12v5" /><path d="M15 15l-3 3-3-3" />',
+    tags: ["sqlite","database","embedded","file","sql","storage","development"]
+  },
+  {
+    id: 'icon-db-neo4j',
+    name: "Neo4j Graph Database",
+    category: 'Development',
+    svgPath: '<circle cx="6" cy="6" r="3" /><circle cx="18" cy="6" r="3" /><circle cx="12" cy="18" r="3" /><line x1="8.5" y1="7.5" x2="15.5" y2="7.5" /><line x1="7.5" y1="8.5" x2="10.5" y2="15.5" /><line x1="16.5" y1="8.5" x2="13.5" y2="15.5" />',
+    tags: ["neo4j","graph","nodes","edges","cypher","database","development"]
+  },
+  {
+    id: 'icon-db-cassandra',
+    name: "Apache Cassandra Big Data",
+    category: 'Development',
+    svgPath: '<ellipse cx="12" cy="5" rx="7" ry="2.5" /><path d="M5 5v5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5" /><path d="M5 10v5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-5" /><path d="M5 15v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4" />',
+    tags: ["cassandra","nosql","big-data","distributed","database","development"]
+  },
+  {
+    id: 'icon-tool-vite',
+    name: "Vite Lightning Bundler",
+    category: 'Development',
+    svgPath: '<polygon points="13 2 3 14 11 14 9 22 21 8 13 8 15 2 13 2" />',
+    tags: ["vite","bundler","frontend","fast","lightning","esm","development"]
+  },
+  {
+    id: 'icon-tool-webpack',
+    name: "Webpack Module Bundler",
+    category: 'Development',
+    svgPath: '<polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" /><polygon points="12 6 17 9 17 15 12 18 7 15 7 9 12 6" /><line x1="12" y1="2" x2="12" y2="6" /><line x1="21" y1="7" x2="17" y2="9" /><line x1="21" y1="17" x2="17" y2="15" /><line x1="12" y1="22" x2="12" y2="18" /><line x1="3" y1="17" x2="7" y2="15" /><line x1="3" y1="7" x2="7" y2="9" />',
+    tags: ["webpack","bundler","modules","chunks","javascript","development"]
+  },
+  {
+    id: 'icon-tool-turborepo',
+    name: "Turborepo Monorepo Cache",
+    category: 'Development',
+    svgPath: '<circle cx="12" cy="12" r="9" /><path d="M8 12a4 4 0 0 1 8 0" /><line x1="12" y1="12" x2="15.5" y2="8.5" /><circle cx="12" cy="12" r="1.5" />',
+    tags: ["turborepo","monorepo","cache","pipeline","build","development"]
+  },
+  {
+    id: 'icon-tool-pnpm',
+    name: "pnpm Fast Package Manager",
+    category: 'Development',
+    svgPath: '<rect x="3" y="3" width="4.5" height="4.5" /><rect x="9.5" y="3" width="4.5" height="4.5" /><rect x="16" y="3" width="4.5" height="4.5" /><rect x="9.5" y="9.5" width="4.5" height="4.5" /><rect x="16" y="9.5" width="4.5" height="4.5" /><rect x="16" y="16" width="4.5" height="4.5" />',
+    tags: ["pnpm","npm","packages","node","symlink","dependencies","development"]
+  },
+  {
+    id: 'icon-tool-bun',
+    name: "Bun High Performance Runtime",
+    category: 'Development',
+    svgPath: '<path d="M6 16c-2-3-1-8 2-10 4-3 9-1 11 2 2 3 1 7-1 9-2 2-6 2-8 0l-4-1z" /><circle cx="10" cy="11" r="1" /><circle cx="15" cy="11" r="1" /><path d="M11 14a2 2 0 0 0 3 0" />',
+    tags: ["bun","runtime","javascript","zig","fast","package","development"]
+  },
+  {
+    id: 'icon-tool-deno',
+    name: "Deno Secure TypeScript Runtime",
+    category: 'Development',
+    svgPath: '<circle cx="12" cy="12" r="10" /><path d="M7 16a6 6 0 0 1 10 0" /><line x1="8" y1="10" x2="8.01" y2="10" stroke-width="2" /><line x1="16" y1="10" x2="16.01" y2="10" stroke-width="2" />',
+    tags: ["deno","runtime","typescript","secure","rust","v8","development"]
+  },
+  {
+    id: 'icon-tool-nodejs',
+    name: "Node.js Runtime Platform",
+    category: 'Development',
+    svgPath: '<polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" /><polyline points="12 12 12 22" /><polyline points="12 12 21 7" /><polyline points="12 12 3 7" />',
+    tags: ["nodejs","node","backend","v8","runtime","npm","development"]
+  },
+  {
+    id: 'icon-dev-openapi',
+    name: "OpenAPI Swagger Specification",
+    category: 'Development',
+    svgPath: '<circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /><circle cx="12" cy="4" r="1.5" /><circle cx="12" cy="20" r="1.5" /><circle cx="4" cy="12" r="1.5" /><circle cx="20" cy="12" r="1.5" /><line x1="12" y1="5.5" x2="12" y2="9" /><line x1="12" y1="15" x2="12" y2="18.5" /><line x1="5.5" y1="12" x2="9" y2="12" /><line x1="15" y1="12" x2="18.5" y2="12" />',
+    tags: ["openapi","swagger","api","spec","documentation","endpoints","development"]
+  },
+  {
+    id: 'icon-dev-grpc',
+    name: "gRPC Protocol Buffers",
+    category: 'Development',
+    svgPath: '<polygon points="6 3 18 3 21 9 12 21 3 9 6 3" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="12" y1="21" x2="8" y2="9" /><line x1="12" y1="21" x2="16" y2="9" /><line x1="6" y1="3" x2="8" y2="9" /><line x1="18" y1="3" x2="16" y2="9" />',
+    tags: ["grpc","protobuf","rpc","http2","microservices","development"]
+  },
+  {
+    id: 'icon-dev-microservice',
+    name: "Microservice Mesh Topology",
+    category: 'Development',
+    svgPath: '<rect x="2" y="2" width="5" height="5" rx="1" /><rect x="17" y="2" width="5" height="5" rx="1" /><rect x="9.5" y="9.5" width="5" height="5" rx="1" /><rect x="2" y="17" width="5" height="5" rx="1" /><rect x="17" y="17" width="5" height="5" rx="1" /><line x1="7" y1="4.5" x2="17" y2="4.5" /><line x1="4.5" y1="7" x2="4.5" y2="17" /><line x1="19.5" y1="7" x2="19.5" y2="17" /><line x1="7" y1="19.5" x2="17" y2="19.5" /><line x1="6" y1="6" x2="10" y2="10" /><line x1="18" y1="6" x2="14" y2="10" /><line x1="6" y1="18" x2="10" y2="14" /><line x1="18" y1="18" x2="14" y2="14" />',
+    tags: ["microservices","mesh","topology","distributed","service","architecture","development"]
+  },
+  {
+    id: 'icon-dev-feature-flag',
+    name: "Feature Flag Toggle Configuration",
+    category: 'Development',
+    svgPath: '<rect x="2" y="6" width="20" height="12" rx="6" /><circle cx="16" cy="12" r="3" /><path d="M4 2v4" />',
+    tags: ["feature-flag","toggle","experiment","launchdarkly","rollout","development"]
+  },
+  {
+    id: 'icon-dev-ab-testing',
+    name: "A/B Testing Conversion Split",
+    category: 'Actions',
+    svgPath: '<circle cx="6" cy="12" r="3" /><circle cx="18" cy="6" r="3" /><circle cx="18" cy="18" r="3" /><path d="M9 12h3c2 0 3-1 3-3V6" /><path d="M12 12c0 2 1 3 3 3h3" />',
+    tags: ["ab-testing","split","experiment","conversion","analytics","actions"]
+  },
+  {
+    id: 'icon-dev-unit-test',
+    name: "Unit Testing Assertion Suite",
+    category: 'Development',
+    svgPath: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><path d="m9 15 2 2 4-4" />',
+    tags: ["test","unit-test","jest","vitest","assertion","qa","development"]
+  },
+  {
+    id: 'icon-dev-e2e-test',
+    name: "E2E Automated Browser Suite",
+    category: 'Development',
+    svgPath: '<rect x="2" y="3" width="20" height="15" rx="2" /><line x1="2" y1="7" x2="22" y2="7" /><circle cx="5" cy="5" r="1" /><circle cx="8" cy="5" r="1" /><polyline points="8 12 11 15 16 10" />',
+    tags: ["e2e","cypress","playwright","testing","automation","qa","development"]
+  },
+  {
+    id: 'icon-dev-lighthouse-audit',
+    name: "Lighthouse Performance Score",
+    category: 'Development',
+    svgPath: '<path d="M10 2h4l1 5H9l1-5z" /><path d="M8 7l-2 15h12L16 7" /><line x1="12" y1="12" x2="12" y2="12.01" stroke-width="3" /><line x1="5" y1="17" x2="19" y2="17" />',
+    tags: ["lighthouse","performance","audit","seo","core-web-vitals","development"]
+  },
+  {
+    id: 'icon-dev-git-stash',
+    name: "Git Stash Pocket Cache",
+    category: 'Development',
+    svgPath: '<path d="M4 6h16v12a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6z" /><path d="M4 6l8 6 8-6" /><line x1="9" y1="2" x2="15" y2="2" />',
+    tags: ["git","stash","pocket","wip","save","history","development"]
+  },
+  {
+    id: 'icon-dev-git-rebase',
+    name: "Git Rebase Linear Commits",
+    category: 'Development',
+    svgPath: '<circle cx="6" cy="6" r="2" /><circle cx="6" cy="12" r="2" /><circle cx="6" cy="18" r="2" /><line x1="6" y1="8" x2="6" y2="10" /><line x1="6" y1="14" x2="6" y2="16" /><circle cx="16" cy="9" r="2" /><path d="M8 12c4 0 6-1 6-3" /><line x1="16" y1="11" x2="16" y2="15" /><path d="m14 14 2 2 2-2" />',
+    tags: ["git","rebase","commits","history","linear","development"]
+  },
+  {
+    id: 'icon-ai-token-stream',
+    name: "LLM Token Stream Burst",
+    category: 'Development',
+    svgPath: '<rect x="3" y="4" width="6" height="4" rx="1" /><rect x="11" y="4" width="4" height="4" rx="1" /><rect x="17" y="4" width="4" height="4" rx="1" /><rect x="3" y="10" width="8" height="4" rx="1" /><rect x="13" y="10" width="6" height="4" rx="1" /><rect x="3" y="16" width="5" height="4" rx="1" /><line x1="10" y1="18" x2="16" y2="18" /><polyline points="14 16 16 18 14 20" />',
+    tags: ["token","stream","llm","inference","tokens","generation","ai"]
+  },
+  {
+    id: 'icon-ai-rag-pipeline',
+    name: "RAG Retrieval Engine",
+    category: 'Development',
+    svgPath: '<rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="8.5" y="14" width="7" height="7" rx="1" /><path d="M6.5 10v2a2 2 0 0 0 2 2h3.5" /><path d="M17.5 10v2a2 2 0 0 1-2 2H12" />',
+    tags: ["rag","retrieval","augmented","vector","documents","ai","development"]
+  },
+  {
+    id: 'icon-ai-knowledge-graph',
+    name: "Knowledge Graph Triplet Node",
+    category: 'Development',
+    svgPath: '<circle cx="12" cy="5" r="3" /><circle cx="5" cy="18" r="3" /><circle cx="19" cy="18" r="3" /><line x1="10" y1="7.5" x2="7" y2="15.5" /><line x1="14" y1="7.5" x2="17" y2="15.5" /><line x1="8" y1="18" x2="16" y2="18" />',
+    tags: ["knowledge","graph","triplets","ontology","semantic","ai","development"]
+  },
+  {
+    id: 'icon-ai-temperature-gauge',
+    name: "LLM Temperature Gauge",
+    category: 'Development',
+    svgPath: '<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" /><circle cx="11.5" cy="17.5" r="2" fill="currentColor" opacity="0.3" /><line x1="16" y1="6" x2="19" y2="6" /><line x1="16" y1="10" x2="18" y2="10" />',
+    tags: ["temperature","parameter","creativity","llm","tuning","ai","development"]
+  },
+  {
+    id: 'icon-ai-context-window',
+    name: "Context Window Memory Cache",
+    category: 'Development',
+    svgPath: '<rect x="3" y="3" width="18" height="18" rx="3" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="9" x2="9" y2="21" /><path d="M13 13h5" /><path d="M13 17h3" />',
+    tags: ["context","window","memory","tokens","kv-cache","ai","development"]
+  },
+  {
+    id: 'icon-ai-autonomous-swarm',
+    name: "Autonomous Agent Swarm Unit",
+    category: 'Development',
+    svgPath: '<circle cx="12" cy="7" r="2.5" /><circle cx="6" cy="17" r="2.5" /><circle cx="18" cy="17" r="2.5" /><line x1="10.5" y1="9" x2="7.5" y2="14.5" stroke-dasharray="1 1" /><line x1="13.5" y1="9" x2="16.5" y2="14.5" stroke-dasharray="1 1" /><line x1="8.5" y1="17" x2="15.5" y2="17" stroke-dasharray="1 1" />',
+    tags: ["swarm","multi-agent","agents","orchestration","workers","ai","development"]
+  },
+  {
+    id: 'icon-fintech-cardano',
+    name: "Cardano Proof of Stake",
+    category: 'Commerce',
+    svgPath: '<circle cx="12" cy="12" r="3" /><circle cx="12" cy="4" r="1.5" /><circle cx="12" cy="20" r="1.5" /><circle cx="4" cy="12" r="1.5" /><circle cx="20" cy="12" r="1.5" /><circle cx="6.5" cy="6.5" r="1" /><circle cx="17.5" cy="17.5" r="1" /><circle cx="17.5" cy="6.5" r="1" /><circle cx="6.5" cy="17.5" r="1" />',
+    tags: ["cardano","ada","crypto","pos","staking","blockchain","commerce"]
+  },
+  {
+    id: 'icon-fintech-polkadot',
+    name: "Polkadot Interoperability Parachain",
+    category: 'Commerce',
+    svgPath: '<circle cx="12" cy="12" r="5" stroke-width="3" /><circle cx="12" cy="3" r="1.5" /><circle cx="12" cy="21" r="1.5" /><circle cx="3" cy="12" r="1.5" /><circle cx="21" cy="12" r="1.5" />',
+    tags: ["polkadot","dot","parachain","interoperability","crypto","commerce"]
+  },
+  {
+    id: 'icon-fintech-nft-token',
+    name: "NFT Collectible Token Diamond",
+    category: 'Commerce',
+    svgPath: '<polygon points="6 3 18 3 22 9 12 22 2 9 6 3" /><line x1="2" y1="9" x2="22" y2="9" /><line x1="12" y1="22" x2="8" y2="9" /><line x1="12" y1="22" x2="16" y2="9" />',
+    tags: ["nft","token","diamond","collectible","rarity","web3","commerce"]
+  },
+  {
+    id: 'icon-fintech-liquidity-pool',
+    name: "DeFi Liquidity Pool Exchange",
+    category: 'Commerce',
+    svgPath: '<circle cx="8" cy="12" r="5" /><circle cx="16" cy="12" r="5" /><path d="M12 9v6" />',
+    tags: ["liquidity","pool","defi","amm","swap","crypto","commerce"]
+  },
+  {
+    id: 'icon-fintech-yield-farm',
+    name: "Yield Farming Staking Harvest",
+    category: 'Commerce',
+    svgPath: '<path d="M12 22v-8" /><path d="M12 14c-3-3-4-7-4-10 4 0 8 1 10 4 2 3 1 7-2 9" /><path d="M12 17c2-2 4-2 6-1" />',
+    tags: ["yield","farming","harvest","defi","staking","crypto","commerce"]
+  },
+  {
+    id: 'icon-fintech-biometric-pay',
+    name: "Biometric Pay Touch Sensor",
+    category: 'Commerce',
+    svgPath: '<path d="M12 11c-2 0-3.5 1-3.5 3.5 0 3 2.5 5.5 3.5 5.5s3.5-2.5 3.5-5.5C15.5 12 14 11 12 11z" /><path d="M8 8a6 6 0 0 1 8 0" /><path d="M5 6a10 10 0 0 1 14 0" /><rect x="2" y="17" width="20" height="5" rx="1" />',
+    tags: ["biometric","pay","fingerprint","touch-id","checkout","nfc","commerce"]
+  },
+  {
+    id: 'icon-comm-slack-channel',
+    name: "Slack Workspace Channel",
+    category: 'Communication',
+    svgPath: '<line x1="4" y1="9" x2="20" y2="9" /><line x1="4" y1="15" x2="20" y2="15" /><line x1="9" y1="4" x2="7" y2="20" /><line x1="17" y1="4" x2="15" y2="20" />',
+    tags: ["slack","channel","hash","messaging","workspace","chat","communication"]
+  },
+  {
+    id: 'icon-comm-signal-private',
+    name: "Signal End-to-End Encryption",
+    category: 'Communication',
+    svgPath: '<circle cx="12" cy="12" r="10" stroke-dasharray="3 3" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" fill="currentColor" />',
+    tags: ["signal","encrypted","private","secure","privacy","messaging","communication"]
+  },
+  {
+    id: 'icon-comm-status-online',
+    name: "Active Online Status Presence",
+    category: 'Communication',
+    svgPath: '<circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="4" fill="currentColor" />',
+    tags: ["status","online","presence","active","green","avatar","communication"]
+  },
+  {
+    id: 'icon-comm-status-busy',
+    name: "Do Not Disturb Busy Shield",
+    category: 'Communication',
+    svgPath: '<circle cx="12" cy="12" r="10" /><line x1="8" y1="12" x2="16" y2="12" stroke-width="2.5" />',
+    tags: ["dnd","busy","occupied","status","communication"]
+  },
+  {
+    id: 'icon-comm-status-away',
+    name: "Idle Away Clock Indicator",
+    category: 'Communication',
+    svgPath: '<circle cx="12" cy="12" r="10" /><polyline points="12 7 12 12 15 15" />',
+    tags: ["away","idle","status","clock","afk","presence","communication"]
+  },
+  {
+    id: 'icon-nav-stepper-horizontal',
+    name: "Multistep Horizontal Stepper",
+    category: 'Navigation',
+    svgPath: '<circle cx="4" cy="12" r="2" fill="currentColor" /><circle cx="12" cy="12" r="2" fill="currentColor" /><circle cx="20" cy="12" r="2" fill="none" /><line x1="6" y1="12" x2="10" y2="12" /><line x1="14" y1="12" x2="18" y2="12" />',
+    tags: ["stepper","wizard","steps","progress","multistep","navigation"]
+  },
+  {
+    id: 'icon-nav-pagination-bullets',
+    name: "Carousel Dot Pagination Bullets",
+    category: 'Navigation',
+    svgPath: '<circle cx="6" cy="12" r="1.5" /><circle cx="12" cy="12" r="2.5" fill="currentColor" /><circle cx="18" cy="12" r="1.5" />',
+    tags: ["dots","pagination","carousel","slider","bullets","navigation"]
+  },
+  {
+    id: 'icon-media-hdr-high-dynamic',
+    name: "HDR High Dynamic Range Display",
+    category: 'Media',
+    svgPath: '<rect x="3" y="5" width="18" height="14" rx="2" /><path d="M7 9v6M7 12h3M10 9v6" /><path d="M14 9h2a2 2 0 0 1 0 4h-2v3" />',
+    tags: ["hdr","dynamic","color","video","display","contrast","media"]
+  },
+  {
+    id: 'icon-media-lossless-audio',
+    name: "Hi-Res Lossless Audio Waveform",
+    category: 'Media',
+    svgPath: '<path d="M2 12h2l2-4 3 8 4-12 3 16 3-8h3" />',
+    tags: ["lossless","hires","audio","waveform","studio","music","sound","media"]
+  },
+  {
+    id: 'icon-hw-smart-watch',
+    name: "Smartwatch AMOLED Wearable",
+    category: 'Actions',
+    svgPath: '<rect x="6" y="6" width="12" height="12" rx="3" /><path d="M9 6V2h6v4" /><path d="M9 18v4h6v-4" /><circle cx="12" cy="12" r="2" />',
+    tags: ["watch","smartwatch","wearable","fitness","display","actions"]
+  },
+  {
+    id: 'icon-hw-biometric-iris',
+    name: "Biometric Iris Eye Recognition",
+    category: 'Actions',
+    svgPath: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /><path d="M12 9v1" /><path d="M12 14v1" /><path d="M9 12h1" /><path d="M14 12h1" />',
+    tags: ["iris","biometric","scanner","eye","security","auth","actions"]
   }
 ];

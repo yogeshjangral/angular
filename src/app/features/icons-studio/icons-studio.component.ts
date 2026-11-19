@@ -18,12 +18,12 @@ import { IconItem } from '../../core/models/models';
         <div>
           <h1 class="text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
             <span>Icons Studio</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold theme-accent-badge bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
               {{ iconService.icons().length }} Icons
             </span>
           </h1>
           <p class="text-xs text-slate-400 mt-1">
-            Standardized icon library referenced from Lucide & IcoMoon. Fully customizable sizes, colors, backgrounds, and typography.
+            Standardized vector icon library with downloadable SVG code. Fully customizable sizes, colors, backgrounds, and typography.
           </p>
         </div>
       </div>
@@ -34,7 +34,7 @@ import { IconItem } from '../../core/models/models';
         <!-- Customizer Header & Reset -->
         <div class="flex items-center justify-between pb-3 border-b border-slate-800">
           <div class="flex items-center gap-2.5">
-            <div class="w-7 h-7 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center">
+            <div class="w-7 h-7 rounded-lg theme-accent-badge bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
               </svg>
@@ -367,7 +367,7 @@ import { IconItem } from '../../core/models/models';
             <button 
               (click)="setCategory(cat)"
               class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all"
-              [ngClass]="selectedCategory() === cat ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30' : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'">
+              [ngClass]="selectedCategory() === cat ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30' : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'">
               {{ cat }}
             </button>
           }
@@ -379,8 +379,8 @@ import { IconItem } from '../../core/models/models';
             type="text" 
             [value]="searchQuery()" 
             (input)="onSearchInput($event)"
-            placeholder="Search 1,700+ icons..." 
-            class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:border-purple-500"
+            placeholder="Search 1,800+ icons..." 
+            class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
           />
           <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -392,7 +392,7 @@ import { IconItem } from '../../core/models/models';
       <!-- Icons Grid -->
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
         @for (icon of displayedIcons(); track icon.id) {
-          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-purple-500/50 hover:bg-slate-900 transition-all flex flex-col items-center justify-between group shadow-lg">
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-indigo-500/50 hover:bg-slate-900 transition-all flex flex-col items-center justify-between group shadow-lg">
             
             <!-- Category Chip & Download -->
             <div class="w-full flex justify-between items-center text-[10px] text-slate-500 mb-2">
@@ -430,7 +430,7 @@ import { IconItem } from '../../core/models/models';
             <!-- Icon Name (Live Font Size Scaling) -->
             <div 
               [style.fontSize.px]="selectedFontSize()"
-              class="font-semibold text-white group-hover:text-purple-400 transition-colors text-center truncate w-full my-2">
+              class="font-semibold text-white group-hover:text-indigo-400 transition-colors text-center truncate w-full my-2">
               {{ icon.name }}
             </div>
 
@@ -444,7 +444,7 @@ import { IconItem } from '../../core/models/models';
               </button>
               <button 
                 (click)="copyAngularTag(icon)"
-                class="px-1.5 py-1 text-[10px] font-medium text-purple-300 hover:text-white bg-purple-950/60 hover:bg-purple-900/60 border border-purple-500/30 rounded-lg transition-colors text-center truncate"
+                class="px-1.5 py-1 text-[10px] font-medium text-indigo-300 hover:text-white bg-indigo-950/60 hover:bg-indigo-900/60 border border-indigo-500/30 rounded-lg transition-colors text-center truncate"
                 title="Copy Angular snippet">
                 Angular
               </button>
@@ -469,7 +469,7 @@ import { IconItem } from '../../core/models/models';
           <div class="flex items-center gap-2">
             <button 
               (click)="loadMore()"
-              class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition-all shadow-lg shadow-purple-600/20 flex items-center gap-2">
+              class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-lg shadow-indigo-600/20 flex items-center gap-2">
               <span>Load More ({{ remainingCount() }} more)</span>
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -497,7 +497,7 @@ import { IconItem } from '../../core/models/models';
       <div class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800 space-y-4">
         <h3 class="text-sm font-bold text-white flex items-center justify-between flex-wrap gap-2">
           <span>How to use icons in your Angular components</span>
-          <span class="text-xs font-mono text-purple-400">
+          <span class="text-xs font-mono theme-accent-text text-indigo-400">
             Live Settings: {{ selectedSize() }}px icon • {{ selectedFontSize() }}px font • {{ iconColor() }}
           </span>
         </h3>
@@ -508,7 +508,7 @@ import { IconItem } from '../../core/models/models';
   &lt;!-- Copied SVG inner paths --&gt;
 &lt;/svg&gt;</code></pre>
           </div>
-          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-purple-300">
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-indigo-300">
             <div class="text-[11px] text-slate-500 font-sans mb-2 font-semibold">Option B: CSS & Typography Rule</div>
             <pre><code>.icon-container &#123;
   width: {{ selectedSize() }}px;

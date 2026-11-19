@@ -24,7 +24,7 @@ import { NotificationService } from '../../core/services/notification.service';
             Design & Compose <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Angular Apps</span> with Tailwind Power
           </h1>
           <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-            The developer workspace for building modern Angular standalone components, prototyping visually, auditing accessibility, and exporting clean TypeScript code with zero backend overhead.
+            The developer workspace for building modern Angular standalone components, prototyping visually, and exporting clean TypeScript code with zero backend overhead.
           </p>
           <div class="mt-6 flex flex-wrap items-center gap-3">
             <a 
@@ -68,10 +68,10 @@ import { NotificationService } from '../../core/services/notification.service';
         </a>
 
         <!-- Total Icons -->
-        <a routerLink="/icons" class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 hover:border-purple-500/50 hover:bg-slate-900 transition-all group block shadow-lg">
+        <a routerLink="/icons" class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 hover:border-indigo-500/50 hover:bg-slate-900 transition-all group block shadow-lg">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Icons Collection</span>
-            <div class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div class="w-9 h-9 rounded-xl theme-accent-badge bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <circle cx="7" cy="7" r="4" stroke-width="2"/>
                 <rect x="13" y="3" width="8" height="8" rx="1.5" stroke-width="2"/>
@@ -81,7 +81,7 @@ import { NotificationService } from '../../core/services/notification.service';
           </div>
           <div class="mt-4 flex items-baseline gap-2">
             <span class="text-3xl font-extrabold text-white">{{ iconService.icons().length }}</span>
-            <span class="text-xs font-semibold text-purple-400">Lucide & IcoMoon</span>
+            <span class="text-xs font-semibold theme-accent-text text-indigo-400">Curated SVG Icons</span>
           </div>
           <p class="mt-1 text-[11px] text-slate-400">Downloadable & copyable SVG code</p>
         </a>
@@ -103,21 +103,21 @@ import { NotificationService } from '../../core/services/notification.service';
           <p class="mt-1 text-[11px] text-slate-400">Landing, Dashboards, Auth, Admin</p>
         </a>
 
-        <!-- A11y & Assistant Score -->
-        <a routerLink="/a11y" class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-900 transition-all group block shadow-lg">
+        <!-- Theme Engine Metric Card -->
+        <a routerLink="/theme" class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-900 transition-all group block shadow-lg">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Accessibility</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Theme Engine</span>
             <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 11.002 11.002 0 0113.882-10.518M17 17a4 4 0 01-4 4 11.002 11.002 0 01-3.18-8.82M18 10a2 2 0 11-4 0 2 2 0 014 0zm-4-4a2 2 0 11-4 0 2 2 0 014 0zm-4 4a2 2 0 11-4 0 2 2 0 014 0z"/>
               </svg>
             </div>
           </div>
           <div class="mt-4 flex items-baseline gap-2">
-            <span class="text-3xl font-extrabold text-white">100%</span>
-            <span class="text-xs font-semibold text-amber-400">WCAG 2.1 AA</span>
+            <span class="text-3xl font-extrabold text-white">Day & Night</span>
+            <span class="text-xs font-semibold text-amber-400">Reactive</span>
           </div>
-          <p class="mt-1 text-[11px] text-slate-400">Automated contrast & markup scan</p>
+          <p class="mt-1 text-[11px] text-slate-400">Color palettes, radius & typography</p>
         </a>
 
       </div>
@@ -170,17 +170,17 @@ import { NotificationService } from '../../core/services/notification.service';
           <!-- Theme Studio Card -->
           <a routerLink="/theme" class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 hover:bg-slate-900/90 transition-all flex flex-col justify-between group">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+              <div class="w-10 h-10 rounded-xl theme-accent-badge bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 11.002 11.002 0 0113.882-10.518M17 17a4 4 0 01-4 4 11.002 11.002 0 01-3.18-8.82M18 10a2 2 0 11-4 0 2 2 0 014 0zm-4-4a2 2 0 11-4 0 2 2 0 014 0zm-4 4a2 2 0 11-4 0 2 2 0 014 0z"/>
                 </svg>
               </div>
-              <h3 class="text-sm font-bold text-white group-hover:text-purple-400 transition-colors">Theme & Style Studio</h3>
+              <h3 class="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors">Theme & Style Studio</h3>
               <p class="text-xs text-slate-400 mt-1 leading-relaxed">
                 Customize colors, fonts, border radiuses, and toggle dark/light themes with real-time UI preview and LocalStorage sync.
               </p>
             </div>
-            <div class="mt-4 flex items-center text-xs font-semibold text-purple-400">
+            <div class="mt-4 flex items-center text-xs font-semibold theme-accent-text text-indigo-400">
               Customize Theme →
             </div>
           </a>

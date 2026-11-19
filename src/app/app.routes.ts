@@ -6,9 +6,6 @@ import { VisualBuilderComponent } from './features/visual-builder/visual-builder
 import { CodeStudioComponent } from './features/code-studio/code-studio.component';
 import { ThemeStudioComponent } from './features/theme-studio/theme-studio.component';
 import { TemplatesComponent } from './features/templates/templates.component';
-import { DocumentationComponent } from './features/documentation/documentation.component';
-import { AccessibilityComponent } from './features/accessibility/accessibility.component';
-import { AssistantComponent } from './features/assistant/assistant.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
@@ -19,8 +16,5 @@ export const routes: Routes = [
   { path: 'code-studio', component: CodeStudioComponent, title: 'Code Studio | NgCraft Studio' },
   { path: 'theme', component: ThemeStudioComponent, title: 'Theme Studio | NgCraft Studio' },
   { path: 'templates', component: TemplatesComponent, title: 'Template Gallery | NgCraft Studio' },
-  { path: 'docs', component: DocumentationComponent, title: 'Documentation | NgCraft Studio' },
-  { path: 'a11y', component: AccessibilityComponent, title: 'Accessibility Scanner | NgCraft Studio' },
-  { path: 'assistant', component: AssistantComponent, title: 'Smart Assistant | NgCraft Studio' },
   { path: '**', redirectTo: 'dashboard' }
 ];

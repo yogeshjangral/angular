@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ThemeService } from '../../core/services/theme.service';
 import { NotificationService } from '../../core/services/notification.service';
@@ -16,20 +16,29 @@ import { ThemeConfig } from '../../core/models/models';
         <div>
           <h1 class="text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
             <span>Theme & Style Studio</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold theme-accent-badge bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
               Live CSS Tokens
             </span>
           </h1>
           <p class="text-xs text-slate-400 mt-1">
-            Customize primary palettes, surface modes, typography, and border radiuses. Auto-persisted to LocalStorage.
+            Customize primary palettes, surface modes, typography, and border radiuses. Click "Save Changes" to apply permanently.
           </p>
         </div>
 
         <div class="flex items-center gap-2">
           <button 
-            (click)="resetTheme()"
+            (click)="resetToDefaults()"
             class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-slate-900 border border-slate-800 hover:bg-slate-800 hover:text-white transition-all">
             Reset to Defaults
+          </button>
+
+          <button 
+            (click)="saveTheme()"
+            class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/30 flex items-center gap-1.5 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Save Changes</span>
           </button>
         </div>
       </div>
@@ -45,14 +54,14 @@ import { ThemeConfig } from '../../core/models/models';
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Display Mode</label>
             <div class="grid grid-cols-2 gap-2">
               <button 
-                (click)="themeService.toggleDarkMode()"
-                [ngClass]="themeService.theme().mode === 'dark' ? 'bg-indigo-600 text-white font-semibold shadow-md' : 'bg-slate-950 text-slate-400 border border-slate-800'"
+                (click)="setDraftMode('dark')"
+                [ngClass]="draftTheme().mode === 'dark' ? 'bg-indigo-600 text-white font-semibold shadow-md' : 'bg-slate-950 dark:bg-slate-950 text-slate-400 border border-slate-800 hover:text-white'"
                 class="p-3 rounded-xl text-xs flex items-center justify-center gap-2 transition-all">
                 <span>🌙 Dark Mode</span>
               </button>
               <button 
-                (click)="themeService.toggleDarkMode()"
-                [ngClass]="themeService.theme().mode === 'light' ? 'bg-indigo-600 text-white font-semibold shadow-md' : 'bg-slate-950 text-slate-400 border border-slate-800'"
+                (click)="setDraftMode('light')"
+                [ngClass]="draftTheme().mode === 'light' ? 'bg-indigo-600 text-white font-semibold shadow-md' : 'bg-slate-950 dark:bg-slate-950 text-slate-400 border border-slate-800 hover:text-white'"
                 class="p-3 rounded-xl text-xs flex items-center justify-center gap-2 transition-all">
                 <span>☀️ Light Mode</span>
               </button>
@@ -65,12 +74,12 @@ import { ThemeConfig } from '../../core/models/models';
             <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
               @for (color of colorPalettes; track color.id) {
                 <button 
-                  (click)="themeService.setPrimaryColor(color.id)"
+                  (click)="setDraftPrimaryColor(color.id)"
                   [title]="color.name"
                   [class]="color.bgClass"
-                  [ngClass]="themeService.theme().primaryColor === color.id ? 'ring-2 ring-white ring-offset-2 ring-offset-slate-900 scale-105' : 'opacity-80 hover:opacity-100'"
-                  class="h-10 rounded-xl transition-all flex items-center justify-center text-white text-xs font-bold">
-                  @if (themeService.theme().primaryColor === color.id) { ✓ }
+                  [ngClass]="draftTheme().primaryColor === color.id ? 'ring-2 ring-white ring-offset-2 ring-offset-slate-900 scale-105' : 'opacity-80 hover:opacity-100'"
+                  class="theme-palette-btn h-10 rounded-xl transition-all flex items-center justify-center text-white text-xs font-bold">
+                  @if (draftTheme().primaryColor === color.id) { ✓ }
                 </button>
               }
             </div>
@@ -82,8 +91,8 @@ import { ThemeConfig } from '../../core/models/models';
             <div class="grid grid-cols-3 gap-2">
               @for (r of radiusOptions; track r.id) {
                 <button 
-                  (click)="themeService.setRadius(r.id)"
-                  [ngClass]="themeService.theme().radius === r.id ? 'bg-indigo-600 text-white font-semibold' : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-white'"
+                  (click)="setDraftRadius(r.id)"
+                  [ngClass]="draftTheme().radius === r.id ? 'bg-indigo-600 text-white font-semibold' : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-white'"
                   class="p-2.5 rounded-xl text-xs transition-all text-center">
                   {{ r.label }}
                 </button>
@@ -97,8 +106,8 @@ import { ThemeConfig } from '../../core/models/models';
             <div class="grid grid-cols-2 gap-2">
               @for (f of fontOptions; track f.id) {
                 <button 
-                  (click)="themeService.setFontFamily(f.id)"
-                  [ngClass]="themeService.theme().fontFamily === f.id ? 'bg-indigo-600 text-white font-semibold' : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-white'"
+                  (click)="setDraftFontFamily(f.id)"
+                  [ngClass]="draftTheme().fontFamily === f.id ? 'bg-indigo-600 text-white font-semibold' : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-white'"
                   class="p-2.5 rounded-xl text-xs transition-all text-center">
                   {{ f.label }}
                 </button>
@@ -112,13 +121,28 @@ import { ThemeConfig } from '../../core/models/models';
             <div class="grid grid-cols-3 gap-2">
               @for (sp of spacingOptions; track sp.id) {
                 <button 
-                  (click)="themeService.setSpacing(sp.id)"
-                  [ngClass]="themeService.theme().spacing === sp.id ? 'bg-indigo-600 text-white font-semibold' : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-white'"
+                  (click)="setDraftSpacing(sp.id)"
+                  [ngClass]="draftTheme().spacing === sp.id ? 'bg-indigo-600 text-white font-semibold' : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-white'"
                   class="p-2.5 rounded-xl text-xs transition-all text-center">
                   {{ sp.label }}
                 </button>
               }
             </div>
+          </div>
+
+          <!-- Save Theme Action Button -->
+          <div class="pt-4 border-t border-slate-800 space-y-2">
+            <button 
+              (click)="saveTheme()"
+              class="w-full py-3 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 transition-all">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+              </svg>
+              <span>Save Theme & Color Changes</span>
+            </button>
+            <p class="text-[10px] text-center text-slate-400">
+              Settings are previewed live. Only clicking "Save" will save the changes permanently.
+            </p>
           </div>
 
         </div>
@@ -135,15 +159,40 @@ import { ThemeConfig } from '../../core/models/models';
             <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
               <div>
                 <h3 class="text-base font-bold text-white">Active Theme Configuration</h3>
-                <div class="flex items-center gap-2 mt-1 text-xs text-slate-400">
-                  <span>Color: <strong class="text-white capitalize">{{ themeService.theme().primaryColor }}</strong></span>
+                <div class="flex items-center gap-2 mt-2 flex-wrap text-xs text-slate-400">
+                  <div class="flex items-center gap-1.5">
+                    <span>Color:</span>
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold capitalize theme-accent-badge bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                      {{ draftTheme().primaryColor }}
+                    </span>
+                  </div>
                   <span>•</span>
-                  <span>Radius: <strong class="text-white uppercase">{{ themeService.theme().radius }}</strong></span>
+                  <div class="flex items-center gap-1.5">
+                    <span>Radius:</span>
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase bg-slate-800 text-slate-200 border border-slate-700">
+                      {{ draftTheme().radius }}
+                    </span>
+                  </div>
+                  <span>•</span>
+                  <div class="flex items-center gap-1.5">
+                    <span>Font:</span>
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">
+                      {{ draftTheme().fontFamily }}
+                    </span>
+                  </div>
                 </div>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                Synced
-              </span>
+              @if (hasUnsavedChanges()) {
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  <span>Preview</span>
+                </span>
+              } @else {
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span>Saved</span>
+                </span>
+              }
             </div>
 
             <!-- Buttons Showcase -->
@@ -174,7 +223,7 @@ import { ThemeConfig } from '../../core/models/models';
                   [ngClass]="getRadiusClass()"
                 />
                 <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20" [ngClass]="getRadiusClass()">
+                  <span class="px-3 py-1 text-xs font-semibold theme-accent-badge bg-indigo-500/10 text-indigo-400 border border-indigo-500/20" [ngClass]="getRadiusClass()">
                     Active Tag
                   </span>
                 </div>
@@ -184,7 +233,7 @@ import { ThemeConfig } from '../../core/models/models';
             <!-- Alert Card -->
             <div class="p-4 bg-slate-900 border border-slate-800 flex items-center gap-3 text-xs text-slate-300" [ngClass]="getRadiusClass()">
               <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-              <span>All theme settings are instantly reflected across your whole browser session.</span>
+              <span>All theme settings are previewed live. Click "Save Changes" to save permanently.</span>
             </div>
 
           </div>
@@ -195,9 +244,25 @@ import { ThemeConfig } from '../../core/models/models';
     </div>
   `
 })
-export class ThemeStudioComponent {
+export class ThemeStudioComponent implements OnInit, OnDestroy {
   themeService = inject(ThemeService);
   notificationService = inject(NotificationService);
+
+  // Local draft theme initialized from saved theme
+  draftTheme = signal<ThemeConfig>({ ...this.themeService.savedTheme() });
+
+  // Computed indicator of whether user has unsaved edits
+  hasUnsavedChanges = computed(() => {
+    const draft = this.draftTheme();
+    const saved = this.themeService.savedTheme();
+    return (
+      draft.mode !== saved.mode ||
+      draft.primaryColor !== saved.primaryColor ||
+      draft.radius !== saved.radius ||
+      draft.fontFamily !== saved.fontFamily ||
+      draft.spacing !== saved.spacing
+    );
+  });
 
   colorPalettes: { id: ThemeConfig['primaryColor']; name: string; bgClass: string }[] = [
     { id: 'indigo', name: 'Indigo', bgClass: 'bg-indigo-600' },
@@ -231,8 +296,44 @@ export class ThemeStudioComponent {
     { id: 'spacious', label: 'Spacious' }
   ];
 
+  ngOnInit(): void {
+    this.draftTheme.set({ ...this.themeService.savedTheme() });
+  }
+
+  ngOnDestroy(): void {
+    // If user leaves the page without clicking Save, revert any preview back to saved theme
+    if (this.hasUnsavedChanges()) {
+      this.themeService.revertToSaved();
+    }
+  }
+
+  setDraftMode(mode: 'dark' | 'light'): void {
+    this.draftTheme.update(t => ({ ...t, mode }));
+    this.themeService.previewTheme(this.draftTheme());
+  }
+
+  setDraftPrimaryColor(color: ThemeConfig['primaryColor']): void {
+    this.draftTheme.update(t => ({ ...t, primaryColor: color }));
+    this.themeService.previewTheme(this.draftTheme());
+  }
+
+  setDraftRadius(radius: ThemeConfig['radius']): void {
+    this.draftTheme.update(t => ({ ...t, radius }));
+    this.themeService.previewTheme(this.draftTheme());
+  }
+
+  setDraftFontFamily(font: ThemeConfig['fontFamily']): void {
+    this.draftTheme.update(t => ({ ...t, fontFamily: font }));
+    this.themeService.previewTheme(this.draftTheme());
+  }
+
+  setDraftSpacing(spacing: ThemeConfig['spacing']): void {
+    this.draftTheme.update(t => ({ ...t, spacing }));
+    this.themeService.previewTheme(this.draftTheme());
+  }
+
   getRadiusClass(): string {
-    const r = this.themeService.theme().radius;
+    const r = this.draftTheme().radius;
     switch (r) {
       case 'none': return 'rounded-none';
       case 'sm': return 'rounded-sm';
@@ -245,7 +346,7 @@ export class ThemeStudioComponent {
   }
 
   getButtonPrimaryClass(): string {
-    const col = this.themeService.theme().primaryColor;
+    const col = this.draftTheme().primaryColor;
     const radius = this.getRadiusClass();
     const colorMap: Record<string, string> = {
       indigo: 'bg-indigo-600 hover:bg-indigo-500 shadow-indigo-600/30',
@@ -259,8 +360,14 @@ export class ThemeStudioComponent {
     return `${radius} ${colorMap[col] || colorMap['indigo']}`;
   }
 
-  resetTheme(): void {
-    this.themeService.resetTheme();
-    this.notificationService.show('Theme reset to defaults', 'info');
+  saveTheme(): void {
+    this.themeService.saveTheme(this.draftTheme());
+    this.notificationService.show('Theme and color changes saved successfully!', 'success');
+  }
+
+  resetToDefaults(): void {
+    this.draftTheme.set({ ...this.themeService.getDefaultTheme() });
+    this.themeService.previewTheme(this.draftTheme());
+    this.notificationService.show('Preview reset to defaults. Click "Save Changes" to save permanently.', 'info');
   }
 }

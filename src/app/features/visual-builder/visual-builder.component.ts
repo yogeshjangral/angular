@@ -40,7 +40,7 @@ import { CanvasElementType } from '../../core/models/models';
 
           <button 
             (click)="copyGeneratedTs()"
-            class="px-4 py-2 rounded-xl text-xs font-semibold text-purple-300 bg-purple-950/60 border border-purple-500/30 hover:bg-purple-900/60 transition-all flex items-center gap-1.5 shadow-md">
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-indigo-300 bg-indigo-950/60 border border-indigo-500/30 hover:bg-indigo-900/60 transition-all flex items-center gap-1.5 shadow-md">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke-width="2"/>
               <path stroke-width="2" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
@@ -64,18 +64,23 @@ import { CanvasElementType } from '../../core/models/models';
         
         <!-- Left: Components Palette Tray (3 Cols) -->
         <div class="lg:col-span-3 p-5 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">
-            Available Blocks
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Available Blocks</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Drag or Click</span>
           </div>
-          <p class="text-[11px] text-slate-500">Click any block to insert into the active canvas:</p>
+          <p class="text-[11px] text-slate-500">Drag any block into the canvas or click to append:</p>
 
           <div class="grid grid-cols-1 gap-2">
             @for (item of availableBlocks; track item.type) {
-              <button 
+              <div 
+                draggable="true"
+                (dragstart)="onDragStartFromTray($event, item.type)"
+                (dragend)="onDragEnd()"
                 (click)="builderService.addElement(item.type)"
-                class="w-full flex items-center justify-between p-3 rounded-xl bg-slate-950/60 hover:bg-indigo-950/40 border border-slate-800/80 hover:border-indigo-500/40 text-left transition-all group">
+                title="Drag onto canvas or click to add"
+                class="w-full flex items-center justify-between p-3 rounded-xl bg-slate-950/60 hover:bg-indigo-950/40 border border-slate-800/80 hover:border-indigo-500/40 text-left transition-all group cursor-grab active:cursor-grabbing select-none shadow-sm hover:shadow">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-indigo-400">
+                  <div class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" [innerHTML]="sanitize(item.svgPath)"></svg>
                   </div>
                   <div>
@@ -83,8 +88,13 @@ import { CanvasElementType } from '../../core/models/models';
                     <div class="text-[10px] text-slate-500">{{ item.desc }}</div>
                   </div>
                 </div>
-                <span class="text-slate-500 group-hover:text-indigo-400 text-sm font-bold">+</span>
-              </button>
+                <div class="flex items-center gap-1.5 text-slate-500 group-hover:text-indigo-400">
+                  <svg class="w-3.5 h-3.5 opacity-40 group-hover:opacity-100" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-12a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/>
+                  </svg>
+                  <span class="text-sm font-bold">+</span>
+                </div>
+              </div>
             }
           </div>
         </div>
@@ -96,47 +106,73 @@ import { CanvasElementType } from '../../core/models/models';
             <span class="text-[11px] text-slate-500">{{ builderService.elements().length }} elements active</span>
           </div>
 
-          <div class="min-h-[500px] p-6 rounded-3xl bg-slate-950 border-2 border-dashed border-slate-800 space-y-4">
+          <div 
+            (dragover)="onCanvasDragOver($event)"
+            (dragleave)="onCanvasDragLeave($event)"
+            (drop)="onCanvasDrop($event)"
+            class="min-h-[500px] p-6 rounded-3xl border-2 border-dashed transition-all space-y-4"
+            [ngClass]="isDragOverCanvas() ? 'bg-indigo-950/20 border-indigo-500 ring-4 ring-indigo-500/20' : 'bg-slate-950 border-slate-800'">
+            
             @if (builderService.elements().length === 0) {
-              <div class="py-24 text-center">
-                <div class="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500 mx-auto mb-3">
-                  ▲
+              <div class="py-24 text-center select-none pointer-events-none">
+                <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mx-auto mb-3">
+                  <svg class="w-6 h-6 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                  </svg>
                 </div>
-                <div class="text-sm font-bold text-slate-300">Canvas is currently empty</div>
-                <p class="text-xs text-slate-500 mt-1">Select a block from the left tray to begin crafting.</p>
+                <div class="text-sm font-bold text-slate-300">Drag & Drop components here</div>
+                <p class="text-xs text-slate-500 mt-1">Drag any block from the left tray, or click it to insert.</p>
               </div>
             } @else {
               @for (el of builderService.elements(); track el.id; let idx = $index) {
                 <div 
+                  draggable="true"
+                  (dragstart)="onDragStartFromCanvas($event, idx)"
+                  (dragend)="onDragEnd()"
+                  (dragover)="onItemDragOver($event, idx)"
+                  (dragleave)="onItemDragLeave(idx)"
+                  (drop)="onItemDrop($event, idx)"
                   (click)="builderService.selectedElementId.set(el.id)"
                   class="relative p-4 rounded-2xl border transition-all cursor-pointer group"
-                  [ngClass]="builderService.selectedElementId() === el.id ? 'bg-indigo-950/20 border-indigo-500 ring-2 ring-indigo-500/20' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'">
+                  [ngClass]="{
+                    'bg-indigo-950/20 border-indigo-500 ring-2 ring-indigo-500/20': builderService.selectedElementId() === el.id,
+                    'border-indigo-400 ring-2 ring-indigo-400/40 bg-indigo-950/30': dragOverIndex() === idx,
+                    'bg-slate-900/60 border-slate-800 hover:border-slate-700': builderService.selectedElementId() !== el.id && dragOverIndex() !== idx,
+                    'opacity-40': draggedCanvasIndex() === idx
+                  }">
                   
                   <!-- Canvas Reordering & Delete Controls -->
+                  <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 opacity-60 group-hover:opacity-100 transition-opacity cursor-grab active:cursor-grabbing text-slate-400 hover:text-white" title="Drag to reorder component">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-12a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/>
+                    </svg>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400/80">{{ el.type }}</span>
+                  </div>
+
                   <div class="absolute top-2 right-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900/90 rounded-lg p-1 border border-slate-700 z-10">
                     <button 
                       (click)="builderService.moveElement(idx, 'up'); $event.stopPropagation()"
                       [disabled]="idx === 0"
+                      title="Move Up"
                       class="p-1 text-slate-400 hover:text-white disabled:opacity-30">
                       ↑
                     </button>
                     <button 
                       (click)="builderService.moveElement(idx, 'down'); $event.stopPropagation()"
                       [disabled]="idx === builderService.elements().length - 1"
+                      title="Move Down"
                       class="p-1 text-slate-400 hover:text-white disabled:opacity-30">
                       ↓
                     </button>
                     <button 
                       (click)="builderService.removeElement(el.id); $event.stopPropagation()"
+                      title="Delete Component"
                       class="p-1 text-rose-400 hover:text-rose-300">
                       ✕
                     </button>
                   </div>
 
-                  <!-- Element Type Badge -->
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-400/80 mb-2">
-                    {{ el.type }}
-                  </div>
+                  <div class="pt-5">
 
                   <!-- Dynamic Element Previews -->
                   @switch (el.type) {
@@ -209,6 +245,7 @@ import { CanvasElementType } from '../../core/models/models';
                       </div>
                     }
                   }
+                  </div>
 
                 </div>
               }
@@ -321,6 +358,13 @@ export class VisualBuilderComponent {
   notificationService = inject(NotificationService);
   private sanitizer = inject(DomSanitizer);
 
+  isDragging = signal<boolean>(false);
+  draggedSource = signal<'tray' | 'canvas' | null>(null);
+  draggedType = signal<CanvasElementType | null>(null);
+  draggedCanvasIndex = signal<number | null>(null);
+  dragOverIndex = signal<number | null>(null);
+  isDragOverCanvas = signal<boolean>(false);
+
   availableBlocks: { type: CanvasElementType; name: string; desc: string; svgPath: string }[] = [
     {
       type: 'heading',
@@ -415,6 +459,104 @@ export class VisualBuilderComponent {
     if (el) {
       this.builderService.updateElementProps(el.id, { rounded: (e.target as HTMLSelectElement).value });
     }
+  }
+
+  onDragStartFromTray(event: DragEvent, type: CanvasElementType): void {
+    event.stopPropagation();
+    this.draggedSource.set('tray');
+    this.draggedType.set(type);
+    this.isDragging.set(true);
+    if (event.dataTransfer) {
+      event.dataTransfer.setData('text/plain', type);
+      event.dataTransfer.effectAllowed = 'copyMove';
+    }
+  }
+
+  onDragStartFromCanvas(event: DragEvent, index: number): void {
+    event.stopPropagation();
+    this.draggedSource.set('canvas');
+    this.draggedCanvasIndex.set(index);
+    this.isDragging.set(true);
+    if (event.dataTransfer) {
+      event.dataTransfer.setData('text/plain', index.toString());
+      event.dataTransfer.effectAllowed = 'move';
+    }
+  }
+
+  onDragEnd(): void {
+    this.isDragging.set(false);
+    this.draggedSource.set(null);
+    this.draggedType.set(null);
+    this.draggedCanvasIndex.set(null);
+    this.dragOverIndex.set(null);
+    this.isDragOverCanvas.set(false);
+  }
+
+  onCanvasDragOver(event: DragEvent): void {
+    event.preventDefault();
+    if (event.dataTransfer) {
+      event.dataTransfer.dropEffect = 'copy';
+    }
+    this.isDragOverCanvas.set(true);
+  }
+
+  onCanvasDragLeave(event: DragEvent): void {
+    const related = event.relatedTarget as HTMLElement;
+    if (!related || !(event.currentTarget as HTMLElement).contains(related)) {
+      this.isDragOverCanvas.set(false);
+    }
+  }
+
+  onCanvasDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragOverCanvas.set(false);
+
+    const source = this.draggedSource();
+    if (source === 'tray' && this.draggedType()) {
+      this.builderService.addElement(this.draggedType()!);
+      this.notificationService.show(`Added ${this.draggedType()} to canvas!`, 'success');
+    } else if (source === 'canvas' && this.draggedCanvasIndex() !== null) {
+      const from = this.draggedCanvasIndex()!;
+      const to = this.builderService.elements().length - 1;
+      this.builderService.reorderElements(from, to);
+      this.notificationService.show('Reordered component on canvas!', 'info');
+    }
+
+    this.onDragEnd();
+  }
+
+  onItemDragOver(event: DragEvent, index: number): void {
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.dataTransfer) {
+      event.dataTransfer.dropEffect = 'move';
+    }
+    this.dragOverIndex.set(index);
+  }
+
+  onItemDragLeave(index: number): void {
+    if (this.dragOverIndex() === index) {
+      this.dragOverIndex.set(null);
+    }
+  }
+
+  onItemDrop(event: DragEvent, index: number): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.dragOverIndex.set(null);
+    this.isDragOverCanvas.set(false);
+
+    const source = this.draggedSource();
+    if (source === 'tray' && this.draggedType()) {
+      this.builderService.addElementAt(this.draggedType()!, index);
+      this.notificationService.show(`Inserted ${this.draggedType()} at position ${index + 1}!`, 'success');
+    } else if (source === 'canvas' && this.draggedCanvasIndex() !== null) {
+      const from = this.draggedCanvasIndex()!;
+      this.builderService.reorderElements(from, index);
+      this.notificationService.show('Component reordered successfully!', 'info');
+    }
+
+    this.onDragEnd();
   }
 
   copyGeneratedHtml(): void {
