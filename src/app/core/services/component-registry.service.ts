@@ -647,6 +647,913 @@ export class StatusBadgesComponent {}`
   \`
 })
 export class HeroSectionComponent {}`
+    },
+    // --- BUTTON SIZES (Small, Medium, Large) ---
+    {
+      id: 'btn-sizes-showcase',
+      name: 'Button Sizes (Small, Medium, Large)',
+      category: 'Buttons',
+      description: 'Standardized SaaS button sizing system featuring Small (sm), Medium (md), and Large (lg) scales with icon support.',
+      tags: ['button', 'sizes', 'small', 'medium', 'large', 'saas'],
+      htmlCode: `<div class="flex flex-wrap items-center gap-4 p-4 rounded-2xl bg-slate-900/40 border border-slate-800">
+  <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+    </svg>
+    <span>Small (sm)</span>
+  </button>
+  <button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/20 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+    </svg>
+    <span>Medium (md)</span>
+  </button>
+  <button class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/30 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+    </svg>
+    <span>Large (lg)</span>
+  </button>
+</div>`,
+      tsCode: `import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-button-sizes',
+  standalone: true,
+  template: \`
+    <div class="flex items-center gap-3">
+      <button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white">Small</button>
+      <button class="px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-600 text-white">Medium</button>
+      <button class="px-6 py-3 text-base font-semibold rounded-xl bg-indigo-600 text-white">Large</button>
+    </div>
+  \`
+})
+export class ButtonSizesComponent {}`
+    },
+    // --- SPLIT ACTION BUTTON ---
+    {
+      id: 'btn-split-dropdown',
+      name: 'SaaS Split Action Button',
+      category: 'Buttons',
+      description: 'Dual-action button with a primary action trigger and an integrated chevron menu for quick secondary actions.',
+      tags: ['button', 'dropdown', 'split-button', 'actions', 'saas'],
+      htmlCode: `<div class="inline-flex rounded-xl shadow-md shadow-indigo-600/20">
+  <button class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-l-xl border-r border-indigo-700/60 transition-all">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+    </svg>
+    <span>Publish Changes</span>
+  </button>
+  <button class="px-2.5 py-2 text-white bg-indigo-600 hover:bg-indigo-500 rounded-r-xl transition-all hover:bg-indigo-700">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </button>
+</div>`,
+      tsCode: `import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-split-button',
+  standalone: true,
+  template: \`
+    <div class="inline-flex rounded-xl">
+      <button (click)="onMainAction()" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-l-xl border-r border-indigo-700">Publish Changes</button>
+      <button (click)="toggleDropdown()" class="px-2.5 py-2 text-white bg-indigo-600 hover:bg-indigo-500 rounded-r-xl">▼</button>
+    </div>
+  \`
+})
+export class SplitButtonComponent {
+  isOpen = signal(false);
+  onMainAction() { console.log('Published!'); }
+  toggleDropdown() { this.isOpen.update(v => !v); }
+}`
+    },
+    // --- SEGMENTED TOOLBAR BUTTON GROUP ---
+    {
+      id: 'btn-segmented-group',
+      name: 'Segmented Toolbar Button Group',
+      category: 'Buttons',
+      description: 'Connected SaaS toolbar group for quick view mode toggles like Grid, List, and Kanban views.',
+      tags: ['button', 'group', 'segmented', 'toolbar', 'saas'],
+      htmlCode: `<div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800 shadow-inner">
+  <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all">
+    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+    </svg>
+    <span>Grid</span>
+  </button>
+  <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">
+    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+    <span>List</span>
+  </button>
+  <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">
+    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+    </svg>
+    <span>Kanban</span>
+  </button>
+</div>`,
+      tsCode: `import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-segmented-group',
+  standalone: true,
+  template: \`
+    <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800">
+      @for (view of views; track view) {
+        <button 
+          (click)="activeView.set(view)"
+          [class]="activeView() === view ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-white'"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+          {{ view }}
+        </button>
+      }
+    </div>
+  \`
+})
+export class SegmentedGroupComponent {
+  views = ['Grid', 'List', 'Kanban'];
+  activeView = signal('Grid');
+}`
+    },
+    // --- VALIDATED INPUT WITH ICONS ---
+    {
+      id: 'input-validation-icons',
+      name: 'Validated Input with Leading & Trailing Icons',
+      category: 'Inputs',
+      description: 'SaaS form input featuring leading icon, status indicator, helper text, and error validation states.',
+      tags: ['input', 'form', 'validation', 'icons', 'error', 'saas'],
+      htmlCode: `<div class="w-full max-w-sm space-y-1.5">
+  <div class="flex items-center justify-between">
+    <label class="block text-xs font-semibold text-slate-300">Work Email Address</label>
+    <span class="text-[10px] text-rose-400 font-medium">Required</span>
+  </div>
+  <div class="relative rounded-xl shadow-sm">
+    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+      </svg>
+    </div>
+    <input 
+      type="email" 
+      value="invalid-email@" 
+      class="block w-full rounded-xl border border-rose-500/80 bg-slate-900/90 pl-9 pr-9 py-2.5 text-xs text-white placeholder-slate-500 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 transition-all" 
+      placeholder="alex@company.com"
+    />
+    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-rose-400">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    </div>
+  </div>
+  <p class="text-[11px] text-rose-400 flex items-center gap-1 mt-1">
+    <span>Please provide a valid company email address.</span>
+  </p>
+</div>`,
+      tsCode: `import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-validated-input',
+  standalone: true,
+  imports: [FormsModule],
+  template: \`
+    <div class="w-full max-w-sm space-y-1">
+      <label class="text-xs font-semibold text-slate-300">Email</label>
+      <input [(ngModel)]="email" class="w-full px-3 py-2 text-xs bg-slate-900 rounded-xl border border-rose-500 text-white" />
+      @if (hasError()) {
+        <span class="text-xs text-rose-400">Invalid email format</span>
+      }
+    </div>
+  \`
+})
+export class ValidatedInputComponent {
+  email = signal('invalid-email@');
+  hasError = signal(true);
+}`
+    },
+    // --- DATE RANGE PICKER ---
+    {
+      id: 'input-date-range-picker',
+      name: 'SaaS Date Range Picker with Quick Presets',
+      category: 'Inputs',
+      description: 'Interactive date range selector with preset shortcuts (Today, Last 7 Days, Last 30 Days) and custom date inputs.',
+      tags: ['datepicker', 'date-range', 'calendar', 'presets', 'saas'],
+      htmlCode: `<div class="w-full max-w-md p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-3">
+  <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+    <span class="text-xs font-bold text-white flex items-center gap-1.5">
+      <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+      </svg>
+      Select Date Range
+    </span>
+    <span class="text-[10px] font-semibold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-full border border-indigo-500/20">Last 30 Days</span>
+  </div>
+  <div class="grid grid-cols-2 gap-2">
+    <div>
+      <label class="block text-[10px] font-semibold text-slate-400 mb-1">Start Date</label>
+      <input type="date" value="2026-10-22" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-indigo-500" />
+    </div>
+    <div>
+      <label class="block text-[10px] font-semibold text-slate-400 mb-1">End Date</label>
+      <input type="date" value="2026-11-21" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-indigo-500" />
+    </div>
+  </div>
+  <div class="flex flex-wrap gap-1.5 pt-1">
+    <button class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all">Today</button>
+    <button class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all">Last 7 Days</button>
+    <button class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white shadow-sm">Last 30 Days</button>
+    <button class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all">Quarter to Date</button>
+  </div>
+</div>`,
+      tsCode: `import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-date-range-picker',
+  standalone: true,
+  template: \`
+    <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+      <div class="text-xs font-bold text-white mb-2">Select Date Range</div>
+      <div class="flex gap-2 mb-2">
+        <input type="date" [value]="startDate()" class="bg-slate-950 text-white px-3 py-1.5 rounded-lg border border-slate-800 text-xs" />
+        <input type="date" [value]="endDate()" class="bg-slate-950 text-white px-3 py-1.5 rounded-lg border border-slate-800 text-xs" />
+      </div>
+      <div class="flex gap-1.5">
+        <button (click)="selectPreset('7d')" class="px-2.5 py-1 text-xs bg-slate-800 text-slate-300 rounded-lg">Last 7 Days</button>
+        <button (click)="selectPreset('30d')" class="px-2.5 py-1 text-xs bg-indigo-600 text-white rounded-lg">Last 30 Days</button>
+      </div>
+    </div>
+  \`
+})
+export class DateRangePickerComponent {
+  startDate = signal('2026-10-22');
+  endDate = signal('2026-11-21');
+  selectPreset(preset: string) { console.log('Preset:', preset); }
+}`
+    },
+    // --- CALENDAR POPOVER DATE PICKER ---
+    {
+      id: 'input-calendar-picker',
+      name: 'Calendar Popover Date Picker',
+      category: 'Inputs',
+      description: 'Clean calendar date picker grid with month/year controls, days of week, active selection, and today marker.',
+      tags: ['datepicker', 'calendar', 'input', 'popover', 'saas'],
+      htmlCode: `<div class="w-full max-w-xs p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl">
+  <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-800">
+    <span class="text-xs font-bold text-white">November 2026</span>
+    <div class="flex items-center gap-1">
+      <button class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-slate-500 mb-1">
+    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+  </div>
+  <div class="grid grid-cols-7 gap-1 text-center text-xs">
+    <span class="p-1.5 text-slate-600">26</span><span class="p-1.5 text-slate-600">27</span><span class="p-1.5 text-slate-600">28</span><span class="p-1.5 text-slate-600">29</span><span class="p-1.5 text-slate-600">30</span><span class="p-1.5 text-slate-600">31</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">1</span>
+    <span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">2</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">3</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">4</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">5</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">6</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">7</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">8</span>
+    <span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">9</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">10</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">11</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">12</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">13</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">14</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">15</span>
+    <span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">16</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">17</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">18</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">19</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">20</span><span class="p-1.5 bg-indigo-600 text-white font-bold rounded-lg shadow cursor-pointer">21</span><span class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg cursor-pointer">22</span>
+  </div>
+</div>`,
+      tsCode: `import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-calendar-picker',
+  standalone: true,
+  template: \`
+    <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 max-w-xs">
+      <div class="flex justify-between items-center mb-3">
+        <span class="text-xs font-bold text-white">November 2026</span>
+      </div>
+      <div class="grid grid-cols-7 gap-1 text-center text-xs">
+        <span class="p-1.5 bg-indigo-600 text-white font-bold rounded-lg">21</span>
+      </div>
+    </div>
+  \`
+})
+export class CalendarPickerComponent {
+  selectedDay = signal(21);
+}`
+    },
+    // --- MULTI-CRITERIA FILTER BAR ---
+    {
+      id: 'filter-multi-bar',
+      name: 'SaaS Multi-Criteria Filter Toolbar',
+      category: 'Inputs',
+      description: 'Comprehensive filter toolbar featuring search input, status & plan dropdowns, active filter pills, and a Clear All action.',
+      tags: ['filter', 'search', 'toolbar', 'chips', 'dropdown', 'saas'],
+      htmlCode: `<div class="w-full p-3.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl flex flex-col gap-3">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2 flex-1 min-w-[240px]">
+      <div class="relative flex-1">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input type="text" placeholder="Search orders, clients, or IDs..." class="w-full pl-8 pr-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+      </div>
+      <select class="px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500">
+        <option>All Statuses</option>
+        <option>Active</option>
+        <option>Pending</option>
+        <option>Completed</option>
+      </select>
+      <select class="px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500">
+        <option>All Plans</option>
+        <option>Enterprise</option>
+        <option>Pro</option>
+        <option>Free Tier</option>
+      </select>
+    </div>
+    <button class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-all flex items-center gap-1.5 shadow">
+      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+      <span>Apply Filter</span>
+    </button>
+  </div>
+  <div class="flex items-center gap-2 pt-2 border-t border-slate-800/80 text-xs">
+    <span class="text-[11px] font-semibold text-slate-400">Active Filters:</span>
+    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+      Status: Active
+      <button class="hover:text-white">✕</button>
+    </span>
+    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+      Plan: Enterprise
+      <button class="hover:text-white">✕</button>
+    </span>
+    <button class="text-[11px] text-slate-500 hover:text-slate-300 underline ml-auto">Clear All</button>
+  </div>
+</div>`,
+      tsCode: `import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-filter-toolbar',
+  standalone: true,
+  template: \`
+    <div class="p-3 bg-slate-900 border border-slate-800 rounded-2xl flex items-center gap-2">
+      <input [(ngModel)]="search" placeholder="Search..." class="bg-slate-950 text-white px-3 py-1.5 text-xs rounded-xl" />
+      <button (click)="applyFilters()" class="bg-indigo-600 text-white px-3 py-1.5 text-xs font-semibold rounded-xl">Apply</button>
+    </div>
+  \`
+})
+export class FilterToolbarComponent {
+  search = signal('');
+  applyFilters() { console.log('Filters applied:', this.search()); }
+}`
+    },
+    // --- FACETED FILTER DROPDOWN ---
+    {
+      id: 'filter-faceted-dropdown',
+      name: 'Faceted Filter Dropdown with Checkbox Counts',
+      category: 'Inputs',
+      description: 'Multi-select faceted filter panel with inline search, item count badges, and bulk apply action.',
+      tags: ['filter', 'facets', 'checkboxes', 'dropdown', 'saas'],
+      htmlCode: `<div class="w-64 p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl space-y-3">
+  <div class="flex items-center justify-between">
+    <span class="text-xs font-bold text-white">Filter Categories</span>
+    <button class="text-[10px] text-indigo-400 hover:underline">Reset</button>
+  </div>
+  <input type="text" placeholder="Search categories..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-white focus:outline-none focus:border-indigo-500" />
+  <div class="space-y-2 pt-1 max-h-40 overflow-y-auto">
+    <label class="flex items-center justify-between text-xs text-slate-300 hover:text-white cursor-pointer">
+      <div class="flex items-center gap-2">
+        <input type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600 bg-slate-950 border-slate-700 focus:ring-0">
+        <span>UI Components</span>
+      </div>
+      <span class="text-[10px] text-slate-500 bg-slate-800 px-1.5 py-0.5 rounded">42</span>
+    </label>
+    <label class="flex items-center justify-between text-xs text-slate-300 hover:text-white cursor-pointer">
+      <div class="flex items-center gap-2">
+        <input type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600 bg-slate-950 border-slate-700 focus:ring-0">
+        <span>Data Displays</span>
+      </div>
+      <span class="text-[10px] text-slate-500 bg-slate-800 px-1.5 py-0.5 rounded">18</span>
+    </label>
+    <label class="flex items-center justify-between text-xs text-slate-300 hover:text-white cursor-pointer">
+      <div class="flex items-center gap-2">
+        <input type="checkbox" class="w-3.5 h-3.5 rounded text-indigo-600 bg-slate-950 border-slate-700 focus:ring-0">
+        <span>Dashboards</span>
+      </div>
+      <span class="text-[10px] text-slate-500 bg-slate-800 px-1.5 py-0.5 rounded">9</span>
+    </label>
+  </div>
+  <button class="w-full py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow">Apply (60 Results)</button>
+</div>`,
+      tsCode: `import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-faceted-filter',
+  standalone: true,
+  template: \`
+    <div class="w-64 p-4 rounded-2xl bg-slate-900 border border-slate-800">
+      <div class="text-xs font-bold text-white mb-2">Filters</div>
+      <label class="flex items-center gap-2 text-xs text-slate-300">
+        <input type="checkbox" checked /> UI Components
+      </label>
+    </div>
+  \`
+})
+export class FacetedFilterComponent {}`
+    },
+    // --- TEXTAREA WITH COUNTER ---
+    {
+      id: 'input-textarea-counter',
+      name: 'Textarea with Live Character Counter',
+      category: 'Inputs',
+      description: 'Form textarea for descriptions or tickets with real-time character limit count and focus ring styling.',
+      tags: ['textarea', 'input', 'character-count', 'form', 'saas'],
+      htmlCode: `<div class="w-full max-w-md space-y-1.5">
+  <div class="flex items-center justify-between">
+    <label class="block text-xs font-semibold text-slate-300">Project Description</label>
+    <span class="text-[10px] text-slate-400">Markdown enabled</span>
+  </div>
+  <textarea 
+    rows="3" 
+    class="w-full p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 resize-none transition-all"
+    placeholder="Write a brief overview of your application scope..."
+  >Modern SaaS analytics application built with Angular 20 and Tailwind CSS.</textarea>
+  <div class="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
+    <span>Brief summary shown on team dashboard</span>
+    <span class="font-mono text-indigo-400 font-semibold">73 / 300</span>
+  </div>
+</div>`,
+      tsCode: `import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-textarea-counter',
+  standalone: true,
+  imports: [FormsModule],
+  template: \`
+    <div class="space-y-1 max-w-md">
+      <textarea [(ngModel)]="text" maxlength="300" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white"></textarea>
+      <div class="text-right text-xs text-slate-500">{{ text().length }} / 300</div>
+    </div>
+  \`
+})
+export class TextareaCounterComponent {
+  text = signal('Modern SaaS analytics application');
+}`
+    },
+    // --- COMBOBOX SELECT ---
+    {
+      id: 'input-select-combobox',
+      name: 'SaaS Select Combobox with Avatars & Badges',
+      category: 'Inputs',
+      description: 'Custom select dropdown menu featuring avatars, role tags, search query, and active selection state.',
+      tags: ['select', 'dropdown', 'combobox', 'menu', 'saas'],
+      htmlCode: `<div class="w-full max-w-xs space-y-1.5">
+  <label class="block text-xs font-semibold text-slate-300">Assign Member</label>
+  <div class="relative">
+    <button class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white shadow-sm hover:border-slate-700 transition-all">
+      <div class="flex items-center gap-2">
+        <img class="w-5 h-5 rounded-full object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Sarah Connor" />
+        <span class="font-medium">Sarah Connor</span>
+        <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Lead</span>
+      </div>
+      <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </button>
+  </div>
+</div>`,
+      tsCode: `import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-select-combobox',
+  standalone: true,
+  template: \`
+    <div class="max-w-xs space-y-1">
+      <label class="text-xs font-semibold text-slate-300">Assign Member</label>
+      <button class="w-full flex items-center justify-between px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white">
+        <span>{{ selected() }}</span>
+        <span>▼</span>
+      </button>
+    </div>
+  \`
+})
+export class SelectComboboxComponent {
+  selected = signal('Sarah Connor (Lead)');
+}`
+    },
+    // --- KPI METRIC CARD WITH SPARKLINE ---
+    {
+      id: 'card-kpi-sparkline',
+      name: 'SaaS KPI Stat Card with Mini Sparkline',
+      category: 'Cards',
+      description: 'Executive metric card displaying revenue numbers, percentage gain pill, and an inline SVG sparkline graph.',
+      tags: ['card', 'kpi', 'sparkline', 'analytics', 'saas', 'metric'],
+      htmlCode: `<div class="p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl hover:border-slate-700 transition-all">
+  <div class="flex items-center justify-between">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Monthly Recurring Revenue</span>
+      <div class="mt-2 flex items-baseline gap-2">
+        <span class="text-3xl font-black text-white tracking-tight">$84,320</span>
+        <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+          +18.4%
+        </span>
+      </div>
+    </div>
+    <div class="w-24 h-12">
+      <svg class="w-full h-full text-indigo-500" viewBox="0 0 100 40" fill="none">
+        <path d="M0 35 Q 20 20, 40 25 T 70 10 T 100 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M0 35 Q 20 20, 40 25 T 70 10 T 100 5 L 100 40 L 0 40 Z" fill="currentColor" fill-opacity="0.15"/>
+      </svg>
+    </div>
+  </div>
+  <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+    <span>Target: $100,000</span>
+    <span class="text-indigo-400 font-semibold">84% achieved</span>
+  </div>
+</div>`,
+      tsCode: `import { Component, input } from '@angular/core';
+
+@Component({
+  selector: 'app-kpi-sparkline',
+  standalone: true,
+  template: \`
+    <div class="p-6 rounded-3xl bg-slate-900 border border-slate-800">
+      <div class="text-xs text-slate-400 font-semibold uppercase">{{ title() }}</div>
+      <div class="text-3xl font-black text-white mt-1">{{ amount() }}</div>
+      <div class="text-xs text-emerald-400 font-bold mt-1">{{ trend() }}</div>
+    </div>
+  \`
+})
+export class KpiSparklineComponent {
+  title = input('Monthly Recurring Revenue');
+  amount = input('$84,320');
+  trend = input('+18.4% vs last month');
+}`
+    },
+    // --- USER PROFILE CARD ---
+    {
+      id: 'card-user-profile',
+      name: 'Team Member & User Profile Card',
+      category: 'Cards',
+      description: 'SaaS workspace member card with avatar, online status badge, role tag, and quick messaging actions.',
+      tags: ['card', 'user', 'profile', 'avatar', 'team', 'saas'],
+      htmlCode: `<div class="p-5 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl flex items-center justify-between gap-4">
+  <div class="flex items-center gap-3.5">
+    <div class="relative">
+      <img class="w-12 h-12 rounded-2xl object-cover ring-2 ring-slate-800" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop" alt="Elena Rostova" />
+      <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-slate-900"></span>
+    </div>
+    <div>
+      <div class="flex items-center gap-2">
+        <h4 class="text-sm font-bold text-white">Elena Rostova</h4>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20">Admin</span>
+      </div>
+      <p class="text-xs text-slate-400">Principal UX Engineer</p>
+      <span class="text-[11px] text-slate-500">elena@ngcraft.dev</span>
+    </div>
+  </div>
+  <div class="flex items-center gap-2">
+    <button class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white transition-all">Message</button>
+    <button class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-sm transition-all">Manage</button>
+  </div>
+</div>`,
+      tsCode: `import { Component, input } from '@angular/core';
+
+@Component({
+  selector: 'app-user-profile-card',
+  standalone: true,
+  template: \`
+    <div class="p-5 rounded-3xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+      <div>
+        <h4 class="text-sm font-bold text-white">{{ name() }}</h4>
+        <p class="text-xs text-slate-400">{{ role() }}</p>
+      </div>
+      <button class="px-3 py-1.5 bg-indigo-600 text-white rounded-xl text-xs font-semibold">Manage</button>
+    </div>
+  \`
+})
+export class UserProfileCardComponent {
+  name = input('Elena Rostova');
+  role = input('Principal UX Engineer');
+}`
+    },
+    // --- INTEGRATION TOGGLE CARD ---
+    {
+      id: 'card-integration-toggle',
+      name: 'SaaS Integration Card with Status Toggle',
+      category: 'Cards',
+      description: 'Third-party cloud connector card (GitHub, Slack, Stripe) with logo, descriptions, and instant connect toggle.',
+      tags: ['card', 'integration', 'toggle', 'apps', 'saas'],
+      htmlCode: `<div class="p-5 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl flex items-center justify-between gap-4">
+  <div class="flex items-center gap-3.5">
+    <div class="w-11 h-11 rounded-2xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="flex items-center gap-2">
+        <h4 class="text-sm font-bold text-white">GitHub Integration</h4>
+        <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Connected</span>
+      </div>
+      <p class="text-xs text-slate-400">Sync repositories, issue tracking, and automated deployment webhooks.</p>
+    </div>
+  </div>
+  <button class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-indigo-600 transition-colors duration-200">
+    <span class="inline-block h-5 w-5 transform rounded-full bg-white shadow translate-x-5 transition duration-200"></span>
+  </button>
+</div>`,
+      tsCode: `import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-integration-card',
+  standalone: true,
+  template: \`
+    <div class="p-5 rounded-3xl bg-slate-900 border border-slate-800 flex justify-between items-center">
+      <div>
+        <h4 class="text-sm font-bold text-white">GitHub</h4>
+        <p class="text-xs text-slate-400">Sync repositories</p>
+      </div>
+      <button (click)="toggle()" class="w-11 h-6 rounded-full bg-indigo-600 relative">
+        <span class="w-5 h-5 bg-white rounded-full block transform translate-x-5"></span>
+      </button>
+    </div>
+  \`
+})
+export class IntegrationCardComponent {
+  connected = signal(true);
+  toggle() { this.connected.update(v => !v); }
+}`
+    },
+    // --- ENTERPRISE SAAS DATA TABLE WITH PAGINATION ---
+    {
+      id: 'table-saas-data',
+      name: 'Enterprise SaaS Data Table with Pagination',
+      category: 'Data Display',
+      description: 'Comprehensive data table with checkboxes, avatar column, plan pill, status badge, spent value, and pagination.',
+      tags: ['table', 'data-table', 'pagination', 'sorting', 'actions', 'saas'],
+      htmlCode: `<div class="w-full rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-2xl">
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs text-slate-300">
+      <thead class="bg-slate-950/70 uppercase text-[10px] tracking-wider text-slate-400 border-b border-slate-800">
+        <tr>
+          <th class="p-3.5"><input type="checkbox" class="rounded bg-slate-900 border-slate-700 text-indigo-600"></th>
+          <th class="p-3.5">Customer</th>
+          <th class="p-3.5">Plan</th>
+          <th class="p-3.5">Status</th>
+          <th class="p-3.5">Spent</th>
+          <th class="p-3.5 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800/80">
+        <tr class="hover:bg-slate-800/40 transition-colors">
+          <td class="p-3.5"><input type="checkbox" checked class="rounded bg-slate-900 border-slate-700 text-indigo-600"></td>
+          <td class="p-3.5 font-medium text-white flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-indigo-600/30 text-indigo-300 font-bold flex items-center justify-center text-xs">AC</div>
+            <div>
+              <span class="block font-semibold">Apex Cloud Inc</span>
+              <span class="text-[10px] text-slate-500">billing@apex.io</span>
+            </div>
+          </td>
+          <td class="p-3.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Enterprise</span></td>
+          <td class="p-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Active</span></td>
+          <td class="p-3.5 font-semibold text-white">$14,250</td>
+          <td class="p-3.5 text-right"><button class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01"/></svg></button></td>
+        </tr>
+        <tr class="hover:bg-slate-800/40 transition-colors">
+          <td class="p-3.5"><input type="checkbox" class="rounded bg-slate-900 border-slate-700 text-indigo-600"></td>
+          <td class="p-3.5 font-medium text-white flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-purple-600/30 text-purple-300 font-bold flex items-center justify-center text-xs">NL</div>
+            <div>
+              <span class="block font-semibold">Nova Labs Ltd</span>
+              <span class="text-[10px] text-slate-500">finance@novalabs.ai</span>
+            </div>
+          </td>
+          <td class="p-3.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20">Pro Team</span></td>
+          <td class="p-3.5"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Trial</span></td>
+          <td class="p-3.5 font-semibold text-white">$2,400</td>
+          <td class="p-3.5 text-right"><button class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01"/></svg></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="p-3.5 bg-slate-950/70 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+    <span>Showing 1 to 2 of 48 records</span>
+    <div class="flex items-center gap-1">
+      <button class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">Prev</button>
+      <button class="px-2.5 py-1 rounded bg-indigo-600 text-white font-bold">1</button>
+      <button class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">2</button>
+      <button class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">Next</button>
+    </div>
+  </div>
+</div>`,
+      tsCode: `import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-data-table',
+  standalone: true,
+  template: \`
+    <table class="w-full text-xs text-slate-300">
+      <thead class="bg-slate-950 text-slate-400">
+        <tr><th class="p-3">Customer</th><th class="p-3">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="p-3">Apex Cloud</td><td class="p-3 text-emerald-400">Active</td></tr>
+      </tbody>
+    </table>
+  \`
+})
+export class DataTableComponent {}`
+    },
+    // --- COMPACT TRANSACTIONS TABLE ---
+    {
+      id: 'table-transactions-compact',
+      name: 'Compact Billing & Transactions Table',
+      category: 'Data Display',
+      description: 'Clean financial ledger showing invoice ID, timestamp, payment method, amount, and payment status.',
+      tags: ['table', 'billing', 'transactions', 'invoices', 'saas'],
+      htmlCode: `<div class="w-full rounded-2xl bg-slate-900 border border-slate-800 p-4 shadow-xl space-y-3">
+  <div class="flex items-center justify-between">
+    <h3 class="text-xs font-bold text-white uppercase tracking-wider">Recent Invoices</h3>
+    <a href="#" class="text-xs text-indigo-400 hover:underline">View All Invoices →</a>
+  </div>
+  <div class="space-y-2">
+    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800/80">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xs">✓</div>
+        <div>
+          <span class="text-xs font-semibold text-white block">INV-2026-0042</span>
+          <span class="text-[10px] text-slate-400">Nov 20, 2026 • Stripe Billing</span>
+        </div>
+      </div>
+      <div class="text-right">
+        <span class="text-xs font-bold text-white block">$1,499.00</span>
+        <span class="text-[10px] font-semibold text-emerald-400">Paid</span>
+      </div>
+    </div>
+    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800/80">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-xs">✓</div>
+        <div>
+          <span class="text-xs font-semibold text-white block">INV-2026-0041</span>
+          <span class="text-[10px] text-slate-400">Nov 14, 2026 • Wire Transfer</span>
+        </div>
+      </div>
+      <div class="text-right">
+        <span class="text-xs font-bold text-white block">$4,250.00</span>
+        <span class="text-[10px] font-semibold text-emerald-400">Paid</span>
+      </div>
+    </div>
+  </div>
+</div>`,
+      tsCode: `import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-transactions-table',
+  standalone: true,
+  template: \`
+    <div class="p-4 bg-slate-900 border border-slate-800 rounded-2xl">
+      <div class="text-xs font-bold text-white mb-2">Recent Invoices</div>
+      <div class="flex justify-between text-xs py-2 border-b border-slate-800">
+        <span class="text-white">INV-2026-0042</span>
+        <span class="text-emerald-400 font-bold">$1,499.00</span>
+      </div>
+    </div>
+  \`
+})
+export class TransactionsTableComponent {}`
+    },
+    // --- EMPTY STATE WITH CTA ---
+    {
+      id: 'feedback-empty-state',
+      name: 'SaaS Empty State with Action CTA',
+      category: 'Feedback',
+      description: 'Zero-data container with an illustrated icon badge, informative message, and primary setup button.',
+      tags: ['empty-state', 'illustration', 'cta', 'feedback', 'saas'],
+      htmlCode: `<div class="w-full p-8 text-center rounded-3xl bg-slate-900 border border-slate-800/80 shadow-2xl space-y-4">
+  <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-600/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shadow-inner">
+    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+    </svg>
+  </div>
+  <div class="max-w-sm mx-auto">
+    <h3 class="text-base font-bold text-white">No active workspaces found</h3>
+    <p class="text-xs text-slate-400 mt-1">Get started by creating your first collaborative workspace or inviting team members.</p>
+  </div>
+  <button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/30 transition-all">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+    <span>Create Workspace</span>
+  </button>
+</div>`,
+      tsCode: `import { Component, output } from '@angular/core';
+
+@Component({
+  selector: 'app-empty-state',
+  standalone: true,
+  template: \`
+    <div class="p-8 text-center bg-slate-900 border border-slate-800 rounded-3xl">
+      <h3 class="text-base font-bold text-white">No active workspaces</h3>
+      <button (click)="create.emit()" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold">Create Workspace</button>
+    </div>
+  \`
+})
+export class EmptyStateComponent {
+  create = output<void>();
+}`
+    },
+    // --- SLIDE-OVER DRAWER ---
+    {
+      id: 'layout-slide-over-drawer',
+      name: 'SaaS Slide-Over Details Panel',
+      category: 'Layout',
+      description: 'Slide-over drawer panel for inspecting record properties, activity timelines, and metadata with action controls.',
+      tags: ['drawer', 'slide-over', 'sheet', 'modal', 'layout', 'saas'],
+      htmlCode: `<div class="w-full max-w-sm rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden flex flex-col justify-between">
+  <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+    <div>
+      <h3 class="text-sm font-bold text-white">Project Properties</h3>
+      <span class="text-[10px] text-slate-400">UID: prj_99a8bc43</span>
+    </div>
+    <button class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="p-5 space-y-4 text-xs">
+    <div>
+      <span class="text-slate-400 block mb-1">Environment</span>
+      <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold inline-block">Production (US-East)</span>
+    </div>
+    <div>
+      <span class="text-slate-400 block mb-1">Framework Version</span>
+      <span class="text-white font-medium">Angular 20.2 Standalone</span>
+    </div>
+    <div>
+      <span class="text-slate-400 block mb-1">Automated Deployments</span>
+      <span class="text-slate-300">Trigger on push to main branch</span>
+    </div>
+  </div>
+  <div class="p-4 bg-slate-950/70 border-t border-slate-800 flex items-center gap-2">
+    <button class="flex-1 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-all">Save Changes</button>
+    <button class="px-3 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white bg-slate-800">Cancel</button>
+  </div>
+</div>`,
+      tsCode: `import { Component, output } from '@angular/core';
+
+@Component({
+  selector: 'app-slide-over-drawer',
+  standalone: true,
+  template: \`
+    <div class="p-5 bg-slate-900 border border-slate-800 rounded-3xl max-w-sm">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-sm font-bold text-white">Properties</h3>
+        <button (click)="close.emit()" class="text-slate-400">✕</button>
+      </div>
+      <button class="w-full py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold">Save</button>
+    </div>
+  \`
+})
+export class SlideOverDrawerComponent {
+  close = output<void>();
+}`
+    },
+    // --- AVATAR STACK ---
+    {
+      id: 'data-avatar-stack',
+      name: 'SaaS Avatar Stack with Overflow Count',
+      category: 'Data Display',
+      description: 'Grouped collaborator avatar pile with tooltips, border rings, and a +5 overflow member pill.',
+      tags: ['avatar', 'avatar-group', 'team', 'collaborators', 'saas'],
+      htmlCode: `<div class="flex items-center gap-3 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+  <div class="flex -space-x-2 overflow-hidden">
+    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-slate-900 object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="User 1"/>
+    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-slate-900 object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="User 2"/>
+    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-slate-900 object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop" alt="User 3"/>
+    <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600/20 text-indigo-400 ring-2 ring-slate-900 text-xs font-bold">+5</span>
+  </div>
+  <div>
+    <span class="text-xs font-semibold text-white block">Active Collaborators</span>
+    <span class="text-[10px] text-slate-400">8 engineers working on this sprint</span>
+  </div>
+</div>`,
+      tsCode: `import { Component, input } from '@angular/core';
+
+@Component({
+  selector: 'app-avatar-stack',
+  standalone: true,
+  template: \`
+    <div class="flex items-center gap-3">
+      <div class="flex -space-x-2">
+        <span class="inline-block h-8 w-8 rounded-full bg-indigo-500 ring-2 ring-slate-900"></span>
+        <span class="inline-block h-8 w-8 rounded-full bg-purple-500 ring-2 ring-slate-900"></span>
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-white text-xs ring-2 ring-slate-900">+{{ count() }}</span>
+      </div>
+    </div>
+  \`
+})
+export class AvatarStackComponent {
+  count = input(5);
+}`
     }
   ];
 

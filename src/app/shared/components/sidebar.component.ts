@@ -6,11 +6,30 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   selector: 'app-sidebar',
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive],
+  styles: [`
+    :host {
+      display: block;
+      height: 100%;
+    }
+    .custom-sidebar-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-sidebar-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-sidebar-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 9999px;
+    }
+    .custom-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.4);
+    }
+  `],
   template: `
-    <aside class="w-64 h-full bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between select-none transition-colors">
+    <aside class="w-64 h-full sticky top-0 lg:top-16 bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between select-none transition-colors">
       
       <!-- Top Section -->
-      <div class="p-4 space-y-6 overflow-y-auto">
+      <div class="p-4 space-y-6 overflow-y-auto flex-1 min-h-0 custom-sidebar-scroll">
         
         <!-- Navigation Groups -->
         <div class="space-y-1">
@@ -42,7 +61,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
               </svg>
               <span>Components</span>
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300">12+</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300">30+</span>
           </a>
 
           <a 
@@ -127,7 +146,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       </div>
 
       <!-- Footer Info -->
-      <div class="p-4 border-t border-slate-200 dark:border-slate-900 bg-slate-50/70 dark:bg-slate-950/50">
+      <div class="p-4 border-t border-slate-200 dark:border-slate-900 bg-slate-50/70 dark:bg-slate-950/50 shrink-0">
         <div class="p-3 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-none">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-semibold text-slate-900 dark:text-white">Engine Mode</span>

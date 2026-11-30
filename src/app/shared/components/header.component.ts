@@ -7,8 +7,17 @@ import { ThemeService } from '../../core/services/theme.service';
   selector: 'app-header',
   standalone: true,
   imports: [CommonModule, RouterLink],
+  styles: [`
+    :host {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+    }
+  `],
   template: `
-    <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between px-4 lg:px-8 transition-colors">
+    <header class="h-16 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between px-4 lg:px-8 transition-colors">
       
       <!-- Left side: Mobile Toggle & Brand -->
       <div class="flex items-center gap-3">
